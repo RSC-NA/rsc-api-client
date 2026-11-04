@@ -117,6 +117,18 @@ for f in pyproject.toml requirements.txt setup.py; do
 done
 echo "aiohttp floor: >=$AIOHTTP_MIN"
 
+# Lock dev tooling to 3.10+ while the package still advertises >=3.9.
+#
+# aiohttp 3.14 dropped 3.9, so a 3.9 fork in uv.lock pins a vulnerable aiohttp
+# that Dependabot flags forever. The lock never reaches consumers (CI and pip
+# users resolve requirements.txt), so narrowing it costs Red users on 3.9 nothing.
+# uv only reads `environments` from pyproject.toml, which the generator rewrites.
+grep -q '^\[tool\.uv\]' "$ROOT/pyproject.toml" || cat >> "$ROOT/pyproject.toml" <<'EOF'
+
+[tool.uv]
+environments = ["python_full_version >= '3.10'"]
+EOF
+
 # Fail loudly if packageVersion did not reach the generated code -- this is the
 # one thing the whole script exists to guarantee.
 grep -q "__version__ = \"$NEW\"" "$ROOT/rscapi/__init__.py" \
