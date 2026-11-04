@@ -106,6 +106,8 @@ class FranchisesApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -180,6 +182,8 @@ class FranchisesApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -254,6 +258,8 @@ class FranchisesApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -399,6 +405,8 @@ class FranchisesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Franchise",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -466,6 +474,8 @@ class FranchisesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Franchise",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -533,6 +543,8 @@ class FranchisesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Franchise",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -699,6 +711,8 @@ class FranchisesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[FranchiseList]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -790,6 +804,8 @@ class FranchisesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[FranchiseList]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -881,6 +897,8 @@ class FranchisesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[FranchiseList]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1041,6 +1059,8 @@ class FranchisesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FranchiseLogo",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1108,6 +1128,8 @@ class FranchisesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FranchiseLogo",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1175,6 +1197,8 @@ class FranchisesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FranchiseLogo",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1307,6 +1331,8 @@ class FranchisesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Franchise",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1379,6 +1405,8 @@ class FranchisesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Franchise",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1451,6 +1479,8 @@ class FranchisesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Franchise",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1601,6 +1631,8 @@ class FranchisesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Franchise",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1673,6 +1705,8 @@ class FranchisesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Franchise",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1745,6 +1779,8 @@ class FranchisesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Franchise",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1897,6 +1933,8 @@ class FranchisesApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1971,6 +2009,8 @@ class FranchisesApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2045,6 +2085,8 @@ class FranchisesApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2191,6 +2233,8 @@ class FranchisesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Franchise",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2259,6 +2303,8 @@ class FranchisesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Franchise",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2327,6 +2373,8 @@ class FranchisesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Franchise",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2460,6 +2508,8 @@ class FranchisesApi:
             '202': "Franchise",
             '404': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2533,6 +2583,8 @@ class FranchisesApi:
             '202': "Franchise",
             '404': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2606,6 +2658,8 @@ class FranchisesApi:
             '202': "Franchise",
             '404': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2756,6 +2810,8 @@ class FranchisesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Franchise",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2828,6 +2884,8 @@ class FranchisesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Franchise",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2900,6 +2958,8 @@ class FranchisesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Franchise",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3050,6 +3110,8 @@ class FranchisesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Franchise",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3122,6 +3184,8 @@ class FranchisesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Franchise",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3194,6 +3258,8 @@ class FranchisesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Franchise",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,

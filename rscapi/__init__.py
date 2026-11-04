@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.3.0"
+__version__ = "2.4.0"
 
 # Define package exports
 __all__ = [
@@ -45,6 +45,10 @@ __all__ = [
     "ApiException",
     "ActionEnum",
     "ActivityCheck",
+    "ActivityCheckRound",
+    "ActivityCheckRoundDetail",
+    "ActivityCheckRoundOpen",
+    "ActivityCheckRoundTier",
     "ActivityRequest",
     "BaseTeam",
     "BulkMMRSchemaSubmission",
@@ -72,6 +76,7 @@ __all__ = [
     "ElevatedRoleSyncResult",
     "ElevatedRoleUpdate",
     "Error",
+    "ErrorCodeEnum",
     "FlaggedMatch",
     "Franchise",
     "FranchiseAGMRequest",
@@ -95,6 +100,7 @@ __all__ = [
     "IRInput",
     "IntentToPlay",
     "IntentToPlayRequest",
+    "KindEnum",
     "League",
     "LeagueData",
     "LeagueEventActor",
@@ -197,6 +203,7 @@ __all__ = [
     "SeverityEnum",
     "SignupDetailsRequest",
     "SimpleMember",
+    "StateEnum",
     "StatsTypeEnum",
     "SubInput",
     "SubStatusEnum",
@@ -283,6 +290,10 @@ from rscapi.exceptions import ApiException as ApiException
 # import models into sdk package
 from rscapi.models.action_enum import ActionEnum as ActionEnum
 from rscapi.models.activity_check import ActivityCheck as ActivityCheck
+from rscapi.models.activity_check_round import ActivityCheckRound as ActivityCheckRound
+from rscapi.models.activity_check_round_detail import ActivityCheckRoundDetail as ActivityCheckRoundDetail
+from rscapi.models.activity_check_round_open import ActivityCheckRoundOpen as ActivityCheckRoundOpen
+from rscapi.models.activity_check_round_tier import ActivityCheckRoundTier as ActivityCheckRoundTier
 from rscapi.models.activity_request import ActivityRequest as ActivityRequest
 from rscapi.models.base_team import BaseTeam as BaseTeam
 from rscapi.models.bulk_mmr_schema_submission import BulkMMRSchemaSubmission as BulkMMRSchemaSubmission
@@ -310,6 +321,7 @@ from rscapi.models.elevated_role_sync_input import ElevatedRoleSyncInput as Elev
 from rscapi.models.elevated_role_sync_result import ElevatedRoleSyncResult as ElevatedRoleSyncResult
 from rscapi.models.elevated_role_update import ElevatedRoleUpdate as ElevatedRoleUpdate
 from rscapi.models.error import Error as Error
+from rscapi.models.error_code_enum import ErrorCodeEnum as ErrorCodeEnum
 from rscapi.models.flagged_match import FlaggedMatch as FlaggedMatch
 from rscapi.models.franchise import Franchise as Franchise
 from rscapi.models.franchise_agm_request import FranchiseAGMRequest as FranchiseAGMRequest
@@ -333,6 +345,7 @@ from rscapi.models.idr_result import IDRResult as IDRResult
 from rscapi.models.ir_input import IRInput as IRInput
 from rscapi.models.intent_to_play import IntentToPlay as IntentToPlay
 from rscapi.models.intent_to_play_request import IntentToPlayRequest as IntentToPlayRequest
+from rscapi.models.kind_enum import KindEnum as KindEnum
 from rscapi.models.league import League as League
 from rscapi.models.league_data import LeagueData as LeagueData
 from rscapi.models.league_event_actor import LeagueEventActor as LeagueEventActor
@@ -435,6 +448,7 @@ from rscapi.models.season_write import SeasonWrite as SeasonWrite
 from rscapi.models.severity_enum import SeverityEnum as SeverityEnum
 from rscapi.models.signup_details_request import SignupDetailsRequest as SignupDetailsRequest
 from rscapi.models.simple_member import SimpleMember as SimpleMember
+from rscapi.models.state_enum import StateEnum as StateEnum
 from rscapi.models.stats_type_enum import StatsTypeEnum as StatsTypeEnum
 from rscapi.models.sub_input import SubInput as SubInput
 from rscapi.models.sub_status_enum import SubStatusEnum as SubStatusEnum

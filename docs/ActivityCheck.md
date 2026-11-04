@@ -5,13 +5,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**missing** | **bool** |  | [optional] 
-**completed** | **bool** |  | [optional] 
-**season** | **int** |  | 
+**missing** | **bool** | The member has not answered the check | [optional] [readonly] 
+**completed** | **bool** | The member has answered the check | [optional] [readonly] 
+**season** | **int** | Season ID | [optional] [readonly] 
 **member** | **str** |  | 
 **rsc_id** | **str** |  | 
 **discord_id** | **int** |  | 
 **returning_status** | **bool** |  | [optional] 
+**round** | **int** | Activity check round ID | [optional] [readonly] 
+**kind** | [**KindEnum**](KindEnum.md) |  | [optional] [readonly] 
+**state** | [**StateEnum**](StateEnum.md) |  | [optional] 
+**responded_at** | **datetime** |  | [optional] 
+**deadline** | **datetime** | Mid-season only: answer by this time | [optional] [readonly] 
+**late_deadline** | **datetime** | Mid-season only: a later answer stays inactive for the season | [optional] [readonly] 
 
 ## Example
 

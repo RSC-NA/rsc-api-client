@@ -17,9 +17,12 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from rscapi.models.kind_enum import KindEnum
+from rscapi.models.state_enum import StateEnum
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,14 +31,20 @@ class ActivityCheck(BaseModel):
     """
     ActivityCheck
     """ # noqa: E501
-    missing: Optional[StrictBool] = None
-    completed: Optional[StrictBool] = None
-    season: StrictInt
+    missing: Optional[StrictBool] = Field(default=None, description="The member has not answered the check")
+    completed: Optional[StrictBool] = Field(default=None, description="The member has answered the check")
+    season: Optional[StrictInt] = Field(default=None, description="Season ID")
     member: StrictStr
     rsc_id: StrictStr
     discord_id: Annotated[int, Field(le=9223372036854775807, strict=True, ge=0)]
     returning_status: Optional[StrictBool] = None
-    __properties: ClassVar[List[str]] = ["missing", "completed", "season", "member", "rsc_id", "discord_id", "returning_status"]
+    round: Optional[StrictInt] = Field(default=None, description="Activity check round ID")
+    kind: Optional[KindEnum] = None
+    state: Optional[StateEnum] = None
+    responded_at: Optional[datetime] = None
+    deadline: Optional[datetime] = Field(default=None, description="Mid-season only: answer by this time")
+    late_deadline: Optional[datetime] = Field(default=None, description="Mid-season only: a later answer stays inactive for the season")
+    __properties: ClassVar[List[str]] = ["missing", "completed", "season", "member", "rsc_id", "discord_id", "returning_status", "round", "kind", "state", "responded_at", "deadline", "late_deadline"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -67,8 +76,22 @@ class ActivityCheck(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "missing",
+            "completed",
+            "season",
+            "round",
+            "kind",
+            "deadline",
+            "late_deadline",
         ])
 
         _dict = self.model_dump(
@@ -76,6 +99,21 @@ class ActivityCheck(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if responded_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.responded_at is None and "responded_at" in self.model_fields_set:
+            _dict['responded_at'] = None
+
+        # set to None if deadline (nullable) is None
+        # and model_fields_set contains the field
+        if self.deadline is None and "deadline" in self.model_fields_set:
+            _dict['deadline'] = None
+
+        # set to None if late_deadline (nullable) is None
+        # and model_fields_set contains the field
+        if self.late_deadline is None and "late_deadline" in self.model_fields_set:
+            _dict['late_deadline'] = None
+
         return _dict
 
     @classmethod
@@ -94,7 +132,13 @@ class ActivityCheck(BaseModel):
             "member": obj.get("member"),
             "rsc_id": obj.get("rsc_id"),
             "discord_id": obj.get("discord_id"),
-            "returning_status": obj.get("returning_status")
+            "returning_status": obj.get("returning_status"),
+            "round": obj.get("round"),
+            "kind": obj.get("kind"),
+            "state": obj.get("state"),
+            "responded_at": obj.get("responded_at"),
+            "deadline": obj.get("deadline"),
+            "late_deadline": obj.get("late_deadline")
         })
         return _obj
 

@@ -101,6 +101,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Tier",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -168,6 +170,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Tier",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -235,6 +239,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Tier",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -377,6 +383,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -444,6 +452,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -511,6 +521,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -551,6 +563,13 @@ class TiersApi:
         # process the body parameter
 
 
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
 
 
         # authentication setting
@@ -635,6 +654,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Tier]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -706,6 +727,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Tier]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -777,6 +800,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Tier]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -915,6 +940,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Tier",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -986,6 +1013,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Tier",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1057,6 +1086,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Tier",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1215,6 +1246,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[PlayerSeasonStatsInDepth]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1295,6 +1328,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[PlayerSeasonStatsInDepth]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1375,6 +1410,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[PlayerSeasonStatsInDepth]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1530,6 +1567,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[LeaguePlayer]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1610,6 +1649,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[LeaguePlayer]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1690,6 +1731,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[LeaguePlayer]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1845,6 +1888,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TierPlayoffHunt",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1925,6 +1970,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TierPlayoffHunt",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2005,6 +2052,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TierPlayoffHunt",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2160,6 +2209,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[PlayerSeasonStatsInDepth]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2240,6 +2291,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[PlayerSeasonStatsInDepth]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2320,6 +2373,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[PlayerSeasonStatsInDepth]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2475,6 +2530,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TeamSeasonStats]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2555,6 +2612,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TeamSeasonStats]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2635,6 +2694,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TeamSeasonStats]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2777,6 +2838,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Tier",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2844,6 +2907,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Tier",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2911,6 +2976,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Tier",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3052,6 +3119,8 @@ class TiersApi:
             '200': "List[TeamStandings]",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3133,6 +3202,8 @@ class TiersApi:
             '200': "List[TeamStandings]",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3214,6 +3285,8 @@ class TiersApi:
             '200': "List[TeamStandings]",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3369,6 +3442,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TeamSeasonStats]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3449,6 +3524,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TeamSeasonStats]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3529,6 +3606,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TeamSeasonStats]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3684,6 +3763,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Team]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3764,6 +3845,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Team]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3844,6 +3927,8 @@ class TiersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Team]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3990,6 +4075,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Tier",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4061,6 +4148,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Tier",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4132,6 +4221,8 @@ class TiersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Tier",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4291,6 +4382,8 @@ class TiersApi:
             '200': "WaiverOrder",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4372,6 +4465,8 @@ class TiersApi:
             '200': "WaiverOrder",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4453,6 +4548,8 @@ class TiersApi:
             '200': "WaiverOrder",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,

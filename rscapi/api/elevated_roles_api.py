@@ -107,6 +107,8 @@ class ElevatedRolesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedElevatedRoleList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -186,6 +188,8 @@ class ElevatedRolesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedElevatedRoleList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -265,6 +269,8 @@ class ElevatedRolesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedElevatedRoleList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -412,6 +418,8 @@ class ElevatedRolesApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -482,6 +490,8 @@ class ElevatedRolesApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -552,6 +562,8 @@ class ElevatedRolesApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,

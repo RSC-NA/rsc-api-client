@@ -101,6 +101,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[PlayerMMR]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -171,6 +173,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[PlayerMMR]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -241,6 +245,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[PlayerMMR]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -390,6 +396,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "PlayerMMR",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -460,6 +468,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "PlayerMMR",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -530,6 +540,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "PlayerMMR",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -681,6 +693,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -751,6 +765,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -821,6 +837,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -866,6 +884,13 @@ class NumbersApi:
         # process the body parameter
 
 
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
 
 
         # authentication setting
@@ -986,6 +1011,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedPlayerMMRList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1093,6 +1120,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedPlayerMMRList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1200,6 +1229,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedPlayerMMRList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1396,6 +1427,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PlayerMMR",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1470,6 +1503,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PlayerMMR",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1544,6 +1579,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PlayerMMR",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1698,6 +1735,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PlayerMMR",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1768,6 +1807,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PlayerMMR",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1838,6 +1879,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PlayerMMR",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1978,6 +2021,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PlayerMMR",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2052,6 +2097,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PlayerMMR",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2126,6 +2173,8 @@ class NumbersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PlayerMMR",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,

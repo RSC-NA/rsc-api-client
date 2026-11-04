@@ -109,6 +109,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -179,6 +181,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -249,6 +253,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -394,6 +400,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -464,6 +472,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -534,6 +544,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -678,6 +690,8 @@ class TransactionsApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -747,6 +761,8 @@ class TransactionsApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -816,6 +832,8 @@ class TransactionsApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -960,6 +978,8 @@ class TransactionsApi:
             '202': "LeaguePlayer",
             '400': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1029,6 +1049,8 @@ class TransactionsApi:
             '202': "LeaguePlayer",
             '400': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1098,6 +1120,8 @@ class TransactionsApi:
             '202': "LeaguePlayer",
             '400': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1264,6 +1288,8 @@ class TransactionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedTransactionResponseList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1355,6 +1381,8 @@ class TransactionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedTransactionResponseList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1446,6 +1474,8 @@ class TransactionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedTransactionResponseList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1605,6 +1635,8 @@ class TransactionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TransactionResponse",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1672,6 +1704,8 @@ class TransactionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TransactionResponse",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1739,6 +1773,8 @@ class TransactionsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TransactionResponse",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1868,6 +1904,8 @@ class TransactionsApi:
             '202': "TransactionResponse",
             '400': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1937,6 +1975,8 @@ class TransactionsApi:
             '202': "TransactionResponse",
             '400': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2006,6 +2046,8 @@ class TransactionsApi:
             '202': "TransactionResponse",
             '400': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2151,6 +2193,8 @@ class TransactionsApi:
             '400': "Error",
             '404': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2221,6 +2265,8 @@ class TransactionsApi:
             '400': "Error",
             '404': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2291,6 +2337,8 @@ class TransactionsApi:
             '400': "Error",
             '404': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2435,6 +2483,8 @@ class TransactionsApi:
             '202': "TransactionResponse",
             '400': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2504,6 +2554,8 @@ class TransactionsApi:
             '202': "TransactionResponse",
             '400': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2573,6 +2625,8 @@ class TransactionsApi:
             '202': "TransactionResponse",
             '400': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2718,6 +2772,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2788,6 +2844,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2858,6 +2916,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3003,6 +3063,8 @@ class TransactionsApi:
             '400': "Error",
             '404': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3073,6 +3135,8 @@ class TransactionsApi:
             '400': "Error",
             '404': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3143,6 +3207,8 @@ class TransactionsApi:
             '400': "Error",
             '404': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3288,6 +3354,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3358,6 +3426,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3428,6 +3498,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3573,6 +3645,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3643,6 +3717,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3713,6 +3789,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3857,6 +3935,8 @@ class TransactionsApi:
             '200': "WaiverClaimResponse",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3926,6 +4006,8 @@ class TransactionsApi:
             '200': "WaiverClaimResponse",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3995,6 +4077,8 @@ class TransactionsApi:
             '200': "WaiverClaimResponse",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4125,6 +4209,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4195,6 +4281,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4265,6 +4353,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4420,6 +4510,8 @@ class TransactionsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[WaiverClaimResponse]",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4500,6 +4592,8 @@ class TransactionsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[WaiverClaimResponse]",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4580,6 +4674,8 @@ class TransactionsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[WaiverClaimResponse]",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4727,6 +4823,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4797,6 +4895,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4867,6 +4967,8 @@ class TransactionsApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,

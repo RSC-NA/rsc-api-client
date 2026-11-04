@@ -135,6 +135,8 @@ class StatsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedFlaggedMatchList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -241,6 +243,8 @@ class StatsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedFlaggedMatchList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -347,6 +351,8 @@ class StatsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedFlaggedMatchList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -525,6 +531,8 @@ class StatsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FlaggedMatch",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -591,6 +599,8 @@ class StatsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FlaggedMatch",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -657,6 +667,8 @@ class StatsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FlaggedMatch",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -805,6 +817,8 @@ class StatsApi:
             '200': "List[IDRResult]",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -893,6 +907,8 @@ class StatsApi:
             '200': "List[IDRResult]",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -981,6 +997,8 @@ class StatsApi:
             '200': "List[IDRResult]",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1156,6 +1174,8 @@ class StatsApi:
             '200': "IDRResult",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1244,6 +1264,8 @@ class StatsApi:
             '200': "IDRResult",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1332,6 +1354,8 @@ class StatsApi:
             '200': "IDRResult",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1505,6 +1529,8 @@ class StatsApi:
             '200': "List[SBVResult]",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1593,6 +1619,8 @@ class StatsApi:
             '200': "List[SBVResult]",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1681,6 +1709,8 @@ class StatsApi:
             '200': "List[SBVResult]",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1856,6 +1886,8 @@ class StatsApi:
             '200': "SBVResult",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1944,6 +1976,8 @@ class StatsApi:
             '200': "SBVResult",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2032,6 +2066,8 @@ class StatsApi:
             '200': "SBVResult",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,

@@ -8,7 +8,8 @@ Name | Type | Description | Notes
 **message** | **str** |  | 
 **type** | **str** |  | 
 **status_code** | **int** |  | 
-**extra** | **Dict[str, str]** |  | [optional] 
+**code** | [**ErrorCodeEnum**](ErrorCodeEnum.md) |  | 
+**extra** | **Dict[str, object]** |  | [optional] 
 
 ## Example
 

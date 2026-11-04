@@ -103,6 +103,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "TeamCreate",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -170,6 +172,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "TeamCreate",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -237,6 +241,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "TeamCreate",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -378,6 +384,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -444,6 +452,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -510,6 +520,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -550,6 +562,13 @@ class TeamsApi:
         # process the body parameter
 
 
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
 
 
         # authentication setting
@@ -645,6 +664,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TeamList]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -727,6 +748,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TeamList]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -809,6 +832,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TeamList]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -977,6 +1002,8 @@ class TeamsApi:
             '200': "Match",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1062,6 +1089,8 @@ class TeamsApi:
             '200': "Match",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1147,6 +1176,8 @@ class TeamsApi:
             '200': "Match",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1295,6 +1326,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Match",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1363,6 +1396,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Match",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1431,6 +1466,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Match",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1561,6 +1598,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TeamPatch",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1631,6 +1670,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TeamPatch",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1701,6 +1742,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TeamPatch",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1847,6 +1890,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PendingSeries",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1915,6 +1960,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PendingSeries",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1983,6 +2030,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PendingSeries",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2123,6 +2172,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[PlayerSeasonStatsInDepth]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2203,6 +2254,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[PlayerSeasonStatsInDepth]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2283,6 +2336,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[PlayerSeasonStatsInDepth]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2425,6 +2480,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TeamPlayer]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2492,6 +2549,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TeamPlayer]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2559,6 +2618,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TeamPlayer]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2699,6 +2760,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TeamSeasonStats",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2779,6 +2842,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TeamSeasonStats",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2859,6 +2924,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TeamSeasonStats",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3000,6 +3067,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TeamDetail",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3066,6 +3135,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TeamDetail",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3132,6 +3203,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TeamDetail",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3272,6 +3345,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[HighLevelMatch]",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3352,6 +3427,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[HighLevelMatch]",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3432,6 +3509,8 @@ class TeamsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[HighLevelMatch]",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3586,6 +3665,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TeamSeasonStats",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3665,6 +3746,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TeamSeasonStats",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3744,6 +3827,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TeamSeasonStats",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3889,6 +3974,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3959,6 +4046,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4029,6 +4118,8 @@ class TeamsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,

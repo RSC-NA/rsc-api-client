@@ -98,6 +98,8 @@ class LeaguePlayersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "LeaguePlayer",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -165,6 +167,8 @@ class LeaguePlayersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "LeaguePlayer",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -232,6 +236,8 @@ class LeaguePlayersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "LeaguePlayer",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -375,6 +381,8 @@ class LeaguePlayersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
             '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -443,6 +451,8 @@ class LeaguePlayersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
             '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -511,6 +521,8 @@ class LeaguePlayersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
             '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -689,6 +701,8 @@ class LeaguePlayersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedLeaguePlayerList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -807,6 +821,8 @@ class LeaguePlayersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedLeaguePlayerList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -925,6 +941,8 @@ class LeaguePlayersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedLeaguePlayerList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1122,6 +1140,8 @@ class LeaguePlayersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "LeaguePlayer",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1192,6 +1212,8 @@ class LeaguePlayersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "LeaguePlayer",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1262,6 +1284,8 @@ class LeaguePlayersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "LeaguePlayer",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1410,6 +1434,8 @@ class LeaguePlayersApi:
             '200': "PlayerSeasonStats",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1480,6 +1506,8 @@ class LeaguePlayersApi:
             '200': "PlayerSeasonStats",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1550,6 +1578,8 @@ class LeaguePlayersApi:
             '200': "PlayerSeasonStats",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1676,6 +1706,8 @@ class LeaguePlayersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "LeaguePlayer",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1742,6 +1774,8 @@ class LeaguePlayersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "LeaguePlayer",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1808,6 +1842,8 @@ class LeaguePlayersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "LeaguePlayer",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1936,6 +1972,8 @@ class LeaguePlayersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "LeaguePlayer",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2004,6 +2042,8 @@ class LeaguePlayersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "LeaguePlayer",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2072,6 +2112,8 @@ class LeaguePlayersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "LeaguePlayer",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2205,6 +2247,8 @@ class LeaguePlayersApi:
             '200': "PlayerSeasonStats",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2278,6 +2322,8 @@ class LeaguePlayersApi:
             '200': "PlayerSeasonStats",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2351,6 +2397,8 @@ class LeaguePlayersApi:
             '200': "PlayerSeasonStats",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2486,6 +2534,8 @@ class LeaguePlayersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "LeaguePlayer",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2556,6 +2606,8 @@ class LeaguePlayersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "LeaguePlayer",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2626,6 +2678,8 @@ class LeaguePlayersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "LeaguePlayer",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,

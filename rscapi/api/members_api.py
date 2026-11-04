@@ -115,6 +115,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "MemberTracker",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -182,6 +184,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "MemberTracker",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -249,6 +253,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "MemberTracker",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -383,6 +389,8 @@ class MembersApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -457,6 +465,8 @@ class MembersApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -531,6 +541,8 @@ class MembersApi:
             '404': "Error",
             '403': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -690,6 +702,8 @@ class MembersApi:
             '200': "LeaguePlayer",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -771,6 +785,8 @@ class MembersApi:
             '200': "LeaguePlayer",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -852,6 +868,8 @@ class MembersApi:
             '200': "LeaguePlayer",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -996,6 +1014,8 @@ class MembersApi:
             '201': "Member",
             '400': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1065,6 +1085,8 @@ class MembersApi:
             '201': "Member",
             '400': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1134,6 +1156,8 @@ class MembersApi:
             '201': "Member",
             '400': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1278,6 +1302,8 @@ class MembersApi:
             '204': None,
             '403': "Error",
             '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1347,6 +1373,8 @@ class MembersApi:
             '204': None,
             '403': "Error",
             '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1416,6 +1444,8 @@ class MembersApi:
             '204': None,
             '403': "Error",
             '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1550,6 +1580,8 @@ class MembersApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1624,6 +1656,8 @@ class MembersApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1698,6 +1732,8 @@ class MembersApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1849,6 +1885,8 @@ class MembersApi:
             '204': None,
             '404': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1922,6 +1960,8 @@ class MembersApi:
             '204': None,
             '404': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1995,6 +2035,8 @@ class MembersApi:
             '204': None,
             '404': "Error",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2133,6 +2175,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[ElevatedRole]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2208,6 +2252,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[ElevatedRole]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2283,6 +2329,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[ElevatedRole]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2431,6 +2479,8 @@ class MembersApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2509,6 +2559,8 @@ class MembersApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2587,6 +2639,8 @@ class MembersApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2739,6 +2793,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ElevatedRole",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2810,6 +2866,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ElevatedRole",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2881,6 +2939,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ElevatedRole",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3022,6 +3082,8 @@ class MembersApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3100,6 +3162,8 @@ class MembersApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3178,6 +3242,8 @@ class MembersApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3335,6 +3401,8 @@ class MembersApi:
             '404': "Error",
             '405': "Error",
             '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3411,6 +3479,8 @@ class MembersApi:
             '404': "Error",
             '405': "Error",
             '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3487,6 +3557,8 @@ class MembersApi:
             '404': "Error",
             '405': "Error",
             '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3648,6 +3720,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedMemberList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3731,6 +3805,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedMemberList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3814,6 +3890,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedMemberList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3967,6 +4045,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "LeaguePlayer",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4038,6 +4118,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "LeaguePlayer",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4109,6 +4191,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "LeaguePlayer",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4260,6 +4344,8 @@ class MembersApi:
             '202': "Member",
             '404': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4333,6 +4419,8 @@ class MembersApi:
             '202': "Member",
             '404': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4406,6 +4494,8 @@ class MembersApi:
             '202': "Member",
             '404': "Error",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4558,6 +4648,8 @@ class MembersApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4632,6 +4724,8 @@ class MembersApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4706,6 +4800,8 @@ class MembersApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4871,6 +4967,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedNameChangeHistoryList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4958,6 +5056,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedNameChangeHistoryList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5045,6 +5145,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedNameChangeHistoryList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5201,6 +5303,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Member",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5272,6 +5376,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Member",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5343,6 +5449,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Member",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5496,6 +5604,8 @@ class MembersApi:
             '403': "Error",
             '405': "Error",
             '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5571,6 +5681,8 @@ class MembersApi:
             '403': "Error",
             '405': "Error",
             '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5646,6 +5758,8 @@ class MembersApi:
             '403': "Error",
             '405': "Error",
             '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5806,6 +5920,8 @@ class MembersApi:
             '200': "PlayerSeasonStats",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5888,6 +6004,8 @@ class MembersApi:
             '200': "PlayerSeasonStats",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5970,6 +6088,8 @@ class MembersApi:
             '200': "PlayerSeasonStats",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -6112,6 +6232,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Member",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -6179,6 +6301,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Member",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -6246,6 +6370,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Member",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -6381,6 +6507,8 @@ class MembersApi:
             '403': "Error",
             '405': "Error",
             '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -6456,6 +6584,8 @@ class MembersApi:
             '403': "Error",
             '405': "Error",
             '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -6531,6 +6661,8 @@ class MembersApi:
             '403': "Error",
             '405': "Error",
             '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -6694,6 +6826,8 @@ class MembersApi:
             '200': "PlayerSeasonStats",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -6779,6 +6913,8 @@ class MembersApi:
             '200': "PlayerSeasonStats",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -6864,6 +7000,8 @@ class MembersApi:
             '200': "PlayerSeasonStats",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -7016,6 +7154,8 @@ class MembersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Member",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -7088,6 +7228,8 @@ class MembersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Member",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -7160,6 +7302,8 @@ class MembersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Member",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -7309,6 +7453,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Member",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -7380,6 +7526,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Member",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -7451,6 +7599,8 @@ class MembersApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Member",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -7601,6 +7751,8 @@ class MembersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Member",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -7673,6 +7825,8 @@ class MembersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Member",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -7745,6 +7899,8 @@ class MembersApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "Member",
             '400': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,

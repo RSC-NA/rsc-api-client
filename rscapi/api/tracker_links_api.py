@@ -107,6 +107,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLink",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -177,6 +179,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLink",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -247,6 +251,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLink",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -391,6 +397,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Dict[str, object]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -454,6 +462,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Dict[str, object]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -517,6 +527,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Dict[str, object]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -637,6 +649,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Dict[str, object]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -700,6 +714,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Dict[str, object]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -763,6 +779,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Dict[str, object]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -887,6 +905,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Dict[str, object]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -954,6 +974,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Dict[str, object]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1021,6 +1043,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Dict[str, object]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1148,6 +1172,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Dict[str, object]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1215,6 +1241,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Dict[str, object]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1282,6 +1310,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Dict[str, object]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1412,6 +1442,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1482,6 +1514,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1552,6 +1586,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1597,6 +1633,13 @@ class TrackerLinksApi:
         # process the body parameter
 
 
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
 
 
         # authentication setting
@@ -1673,6 +1716,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerLink]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1736,6 +1781,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerLink]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1799,6 +1846,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerLink]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1922,6 +1971,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLinksInvalidated",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1988,6 +2039,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLinksInvalidated",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2054,6 +2107,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLinksInvalidated",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2199,6 +2254,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "TrackerLink",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2269,6 +2326,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "TrackerLink",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2339,6 +2398,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "TrackerLink",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2487,6 +2548,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerLinkStats]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2557,6 +2620,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerLinkStats]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2627,6 +2692,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerLinkStats]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2797,6 +2864,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedTrackerLinkList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2899,6 +2968,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedTrackerLinkList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3001,6 +3072,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedTrackerLinkList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3180,6 +3253,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLink",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3251,6 +3326,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLink",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3322,6 +3399,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLink",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3417,7 +3496,7 @@ class TrackerLinksApi:
         self,
         active: Annotated[Optional[StrictBool], Field(description="Restrict to trackers belonging to active members. Defaults to **true** -- historical pulls are only needed for members actually in the league. Set false to include inactive members for a backfill or audit. Trackers with no member attached are never served by `next/` either way, since a pull cannot be recorded without one.")] = None,
         format: Optional[StrictStr] = None,
-        limit: Annotated[Optional[StrictInt], Field(description="Number of tracker links to claim (Default: 1, clamped to 25). Returned trackers are claimed: each is stamped with `last_attempt_at`, so successive calls advance through the queue rather than returning the same rows. A claimed tracker is withheld for a cooldown period and then rotates back into its priority rung, so a tracker that cannot be pulled will not block the queue. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or < 1 values return 400.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Number of tracker links to return (Default: 1, clamped to 25). Read-only: nothing is claimed or hidden, so a tracker stays eligible until a pull for it is submitted. Returns a random sample from the highest-priority rung that has work, filling from the next rungs in order when that rung has fewer than `limit` trackers, so concurrent callers rarely get the same trackers. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or < 1 values return 400.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3438,7 +3517,7 @@ class TrackerLinksApi:
         :type active: bool
         :param format:
         :type format: str
-        :param limit: Number of tracker links to claim (Default: 1, clamped to 25). Returned trackers are claimed: each is stamped with `last_attempt_at`, so successive calls advance through the queue rather than returning the same rows. A claimed tracker is withheld for a cooldown period and then rotates back into its priority rung, so a tracker that cannot be pulled will not block the queue. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or < 1 values return 400.
+        :param limit: Number of tracker links to return (Default: 1, clamped to 25). Read-only: nothing is claimed or hidden, so a tracker stays eligible until a pull for it is submitted. Returns a random sample from the highest-priority rung that has work, filling from the next rungs in order when that rung has fewer than `limit` trackers, so concurrent callers rarely get the same trackers. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or < 1 values return 400.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3474,6 +3553,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerLink]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3491,7 +3572,7 @@ class TrackerLinksApi:
         self,
         active: Annotated[Optional[StrictBool], Field(description="Restrict to trackers belonging to active members. Defaults to **true** -- historical pulls are only needed for members actually in the league. Set false to include inactive members for a backfill or audit. Trackers with no member attached are never served by `next/` either way, since a pull cannot be recorded without one.")] = None,
         format: Optional[StrictStr] = None,
-        limit: Annotated[Optional[StrictInt], Field(description="Number of tracker links to claim (Default: 1, clamped to 25). Returned trackers are claimed: each is stamped with `last_attempt_at`, so successive calls advance through the queue rather than returning the same rows. A claimed tracker is withheld for a cooldown period and then rotates back into its priority rung, so a tracker that cannot be pulled will not block the queue. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or < 1 values return 400.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Number of tracker links to return (Default: 1, clamped to 25). Read-only: nothing is claimed or hidden, so a tracker stays eligible until a pull for it is submitted. Returns a random sample from the highest-priority rung that has work, filling from the next rungs in order when that rung has fewer than `limit` trackers, so concurrent callers rarely get the same trackers. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or < 1 values return 400.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3512,7 +3593,7 @@ class TrackerLinksApi:
         :type active: bool
         :param format:
         :type format: str
-        :param limit: Number of tracker links to claim (Default: 1, clamped to 25). Returned trackers are claimed: each is stamped with `last_attempt_at`, so successive calls advance through the queue rather than returning the same rows. A claimed tracker is withheld for a cooldown period and then rotates back into its priority rung, so a tracker that cannot be pulled will not block the queue. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or < 1 values return 400.
+        :param limit: Number of tracker links to return (Default: 1, clamped to 25). Read-only: nothing is claimed or hidden, so a tracker stays eligible until a pull for it is submitted. Returns a random sample from the highest-priority rung that has work, filling from the next rungs in order when that rung has fewer than `limit` trackers, so concurrent callers rarely get the same trackers. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or < 1 values return 400.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3548,6 +3629,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerLink]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3565,7 +3648,7 @@ class TrackerLinksApi:
         self,
         active: Annotated[Optional[StrictBool], Field(description="Restrict to trackers belonging to active members. Defaults to **true** -- historical pulls are only needed for members actually in the league. Set false to include inactive members for a backfill or audit. Trackers with no member attached are never served by `next/` either way, since a pull cannot be recorded without one.")] = None,
         format: Optional[StrictStr] = None,
-        limit: Annotated[Optional[StrictInt], Field(description="Number of tracker links to claim (Default: 1, clamped to 25). Returned trackers are claimed: each is stamped with `last_attempt_at`, so successive calls advance through the queue rather than returning the same rows. A claimed tracker is withheld for a cooldown period and then rotates back into its priority rung, so a tracker that cannot be pulled will not block the queue. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or < 1 values return 400.")] = None,
+        limit: Annotated[Optional[StrictInt], Field(description="Number of tracker links to return (Default: 1, clamped to 25). Read-only: nothing is claimed or hidden, so a tracker stays eligible until a pull for it is submitted. Returns a random sample from the highest-priority rung that has work, filling from the next rungs in order when that rung has fewer than `limit` trackers, so concurrent callers rarely get the same trackers. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or < 1 values return 400.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3586,7 +3669,7 @@ class TrackerLinksApi:
         :type active: bool
         :param format:
         :type format: str
-        :param limit: Number of tracker links to claim (Default: 1, clamped to 25). Returned trackers are claimed: each is stamped with `last_attempt_at`, so successive calls advance through the queue rather than returning the same rows. A claimed tracker is withheld for a cooldown period and then rotates back into its priority rung, so a tracker that cannot be pulled will not block the queue. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or < 1 values return 400.
+        :param limit: Number of tracker links to return (Default: 1, clamped to 25). Read-only: nothing is claimed or hidden, so a tracker stays eligible until a pull for it is submitted. Returns a random sample from the highest-priority rung that has work, filling from the next rungs in order when that rung has fewer than `limit` trackers, so concurrent callers rarely get the same trackers. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or < 1 values return 400.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -3622,6 +3705,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerLink]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3765,6 +3850,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerPeak",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3835,6 +3922,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerPeak",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3905,6 +3994,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerPeak",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4040,6 +4131,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLink",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4110,6 +4203,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLink",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4180,6 +4275,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLink",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4315,6 +4412,8 @@ class TrackerLinksApi:
             '200': "Dict[str, object]",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4384,6 +4483,8 @@ class TrackerLinksApi:
             '200': "Dict[str, object]",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4453,6 +4554,8 @@ class TrackerLinksApi:
             '200': "Dict[str, object]",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4596,6 +4699,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerStatus",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4666,6 +4771,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerStatus",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4736,6 +4843,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerStatus",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4880,6 +4989,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerStatus",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4946,6 +5057,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerStatus",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5012,6 +5125,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerStatus",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5142,6 +5257,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "TrackerLink",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5212,6 +5329,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "TrackerLink",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5282,6 +5401,8 @@ class TrackerLinksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "TrackerLink",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,

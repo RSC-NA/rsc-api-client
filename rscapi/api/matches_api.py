@@ -101,6 +101,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Match",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -167,6 +169,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Match",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -233,6 +237,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Match",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -374,6 +380,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -440,6 +448,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -506,6 +516,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -546,6 +558,13 @@ class MatchesApi:
         # process the body parameter
 
 
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
 
 
         # authentication setting
@@ -659,6 +678,8 @@ class MatchesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedMatch",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -759,6 +780,8 @@ class MatchesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedMatch",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -859,6 +882,8 @@ class MatchesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedMatch",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1089,6 +1114,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedMatchListList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1199,6 +1226,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedMatchListList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1309,6 +1338,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedMatchListList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1496,6 +1527,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Match",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1566,6 +1599,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Match",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1636,6 +1671,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Match",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1783,6 +1820,8 @@ class MatchesApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1852,6 +1891,8 @@ class MatchesApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1921,6 +1962,8 @@ class MatchesApi:
             '400': "Error",
             '403': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2108,6 +2151,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedMatchResultListList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2235,6 +2280,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedMatchResultListList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2362,6 +2409,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedMatchResultListList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2585,6 +2634,8 @@ class MatchesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "MatchResults",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2653,6 +2704,8 @@ class MatchesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "MatchResults",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2721,6 +2774,8 @@ class MatchesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "MatchResults",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2847,6 +2902,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Match",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2913,6 +2970,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Match",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2979,6 +3038,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Match",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3111,6 +3172,8 @@ class MatchesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "MatchResults",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3183,6 +3246,8 @@ class MatchesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "MatchResults",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3255,6 +3320,8 @@ class MatchesApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '202': "MatchResults",
             '403': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3403,6 +3470,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Match",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3473,6 +3542,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Match",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3543,6 +3614,8 @@ class MatchesApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Match",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,

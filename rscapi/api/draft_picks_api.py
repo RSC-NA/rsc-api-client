@@ -122,6 +122,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[DraftTierCountKeeperExport]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -212,6 +214,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[DraftTierCountKeeperExport]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -302,6 +306,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[DraftTierCountKeeperExport]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -462,6 +468,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -529,6 +537,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -596,6 +606,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -636,6 +648,13 @@ class DraftPicksApi:
         # process the body parameter
 
 
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
 
 
         # authentication setting
@@ -768,6 +787,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedDraftPickListList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -887,6 +908,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedDraftPickListList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1006,6 +1029,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedDraftPickListList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1204,6 +1229,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DraftPickDetails",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1275,6 +1302,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DraftPickDetails",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1346,6 +1375,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DraftPickDetails",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1491,6 +1522,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DraftPickDetails",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1558,6 +1591,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DraftPickDetails",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1625,6 +1660,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DraftPickDetails",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1754,6 +1791,8 @@ class DraftPicksApi:
             '202': "List[DraftPickList]",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1823,6 +1862,8 @@ class DraftPicksApi:
             '202': "List[DraftPickList]",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1892,6 +1933,8 @@ class DraftPicksApi:
             '202': "List[DraftPickList]",
             '400': "Error",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2039,6 +2082,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DraftPickDetails",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2110,6 +2155,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DraftPickDetails",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2181,6 +2228,8 @@ class DraftPicksApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "DraftPickDetails",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,

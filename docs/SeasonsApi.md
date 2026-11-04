@@ -6,6 +6,9 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**seasons_activity_check_list**](SeasonsApi.md#seasons_activity_check_list) | **GET** /seasons/activity_check/ | 
 [**seasons_activity_check_retrieve**](SeasonsApi.md#seasons_activity_check_retrieve) | **GET** /seasons/activity_check/{id}/ | 
+[**seasons_activity_check_rounds_create**](SeasonsApi.md#seasons_activity_check_rounds_create) | **POST** /seasons/activity_check_rounds/ | 
+[**seasons_activity_check_rounds_list**](SeasonsApi.md#seasons_activity_check_rounds_list) | **GET** /seasons/activity_check_rounds/ | 
+[**seasons_activity_check_rounds_retrieve**](SeasonsApi.md#seasons_activity_check_rounds_retrieve) | **GET** /seasons/activity_check_rounds/{id}/ | 
 [**seasons_create**](SeasonsApi.md#seasons_create) | **POST** /seasons/ | 
 [**seasons_destroy**](SeasonsApi.md#seasons_destroy) | **DELETE** /seasons/{id}/ | 
 [**seasons_franchise_standings_list**](SeasonsApi.md#seasons_franchise_standings_list) | **GET** /seasons/{id}/franchise_standings/ | 
@@ -19,13 +22,14 @@ Method | HTTP request | Description
 
 
 # **seasons_activity_check_list**
-> PaginatedActivityCheckList seasons_activity_check_list(completed=completed, discord_id=discord_id, league=league, limit=limit, missing=missing, offset=offset, returning_status=returning_status, season=season, season_number=season_number)
+> PaginatedActivityCheckList seasons_activity_check_list(completed=completed, discord_id=discord_id, kind=kind, league=league, limit=limit, missing=missing, offset=offset, returning_status=returning_status, round=round, season=season, season_number=season_number, state=state)
 
 List all activity checks for a given season.
 
-For the current season, missing ActivityCheck records are automatically
-created for active league players who have not yet submitted one. Past
-seasons are read-only.
+Without `round` or `kind` this lists the pre-draft check. Pass `round` (or
+`kind=M1`/`kind=M2`) for a mid-season check. For the current season, a pending
+pre-draft check is created for every draft-eligible player who has none yet.
+Past seasons are read-only.
 
 ### Example
 
@@ -60,16 +64,19 @@ async with rscapi.ApiClient(configuration) as api_client:
     api_instance = rscapi.SeasonsApi(api_client)
     completed = True # bool | Check has been completed or not. (optional)
     discord_id = 56 # int | Discord ID of player intent to search for. (optional)
+    kind = 'kind_example' # str | Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9). (Default: PD, unless round is given) (optional)
     league = 56 # int | League ID. (Default: the default league) (optional)
     limit = 56 # int | Number of results to return per page. (optional)
     missing = True # bool | If the player has responded or not. (optional)
     offset = 56 # int | The initial index from which to return the results. (optional)
     returning_status = True # bool | If the player is returning or not. (optional)
+    round = 56 # int | Activity check round ID. Pins the league and season. (optional)
     season = 56 # int | Season ID (E.g: 8). (Default: the league's current season) (optional)
     season_number = 56 # int | Season number to search for. (E.g: 18) (optional)
+    state = 'state_example' # str | Check state: PN pending, RS responded, IN inactive, LT late (placed on waivers), EX left free agency. (optional)
 
     try:
-        api_response = await api_instance.seasons_activity_check_list(completed=completed, discord_id=discord_id, league=league, limit=limit, missing=missing, offset=offset, returning_status=returning_status, season=season, season_number=season_number)
+        api_response = await api_instance.seasons_activity_check_list(completed=completed, discord_id=discord_id, kind=kind, league=league, limit=limit, missing=missing, offset=offset, returning_status=returning_status, round=round, season=season, season_number=season_number, state=state)
         print("The response of SeasonsApi->seasons_activity_check_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -85,13 +92,16 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **completed** | **bool**| Check has been completed or not. | [optional] 
  **discord_id** | **int**| Discord ID of player intent to search for. | [optional] 
+ **kind** | **str**| Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9). (Default: PD, unless round is given) | [optional] 
  **league** | **int**| League ID. (Default: the default league) | [optional] 
  **limit** | **int**| Number of results to return per page. | [optional] 
  **missing** | **bool**| If the player has responded or not. | [optional] 
  **offset** | **int**| The initial index from which to return the results. | [optional] 
  **returning_status** | **bool**| If the player is returning or not. | [optional] 
+ **round** | **int**| Activity check round ID. Pins the league and season. | [optional] 
  **season** | **int**| Season ID (E.g: 8). (Default: the league&#39;s current season) | [optional] 
  **season_number** | **int**| Season number to search for. (E.g: 18) | [optional] 
+ **state** | **str**| Check state: PN pending, RS responded, IN inactive, LT late (placed on waivers), EX left free agency. | [optional] 
 
 ### Return type
 
@@ -111,6 +121,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -185,6 +197,258 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **seasons_activity_check_rounds_create**
+> ActivityCheckRoundDetail seasons_activity_check_rounds_create(activity_check_round_open)
+
+Open mid-season activity check M1 or M2 (rule 5.6.9) for the league's current
+season. Every free agent is checked. They have 5 days to answer through the member
+activity check endpoint; a free agent who does not is marked inactive, and an answer
+within 2 weeks of opening puts them on waivers. The executor must be a league admin.
+
+### Example
+
+* Api Key Authentication (Api-Key):
+
+```python
+import rscapi
+from rscapi.models.activity_check_round_detail import ActivityCheckRoundDetail
+from rscapi.models.activity_check_round_open import ActivityCheckRoundOpen
+from rscapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = rscapi.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Api-Key
+configuration.api_key['Api-Key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Api-Key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with rscapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = rscapi.SeasonsApi(api_client)
+    activity_check_round_open = rscapi.ActivityCheckRoundOpen() # ActivityCheckRoundOpen | 
+
+    try:
+        api_response = await api_instance.seasons_activity_check_rounds_create(activity_check_round_open)
+        print("The response of SeasonsApi->seasons_activity_check_rounds_create:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling SeasonsApi->seasons_activity_check_rounds_create: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **activity_check_round_open** | [**ActivityCheckRoundOpen**](ActivityCheckRoundOpen.md)|  | 
+
+### Return type
+
+[**ActivityCheckRoundDetail**](ActivityCheckRoundDetail.md)
+
+### Authorization
+
+[Api-Key](../README.md#Api-Key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json, application/x-www-form-urlencoded, multipart/form-data
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** |  |  -  |
+**400** |  |  -  |
+**403** |  |  -  |
+**404** |  |  -  |
+**409** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **seasons_activity_check_rounds_list**
+> List[ActivityCheckRound] seasons_activity_check_rounds_list(kind=kind, league=league, season=season, season_number=season_number)
+
+List a season's activity check rounds: the pre-draft check and mid-season checks
+1 and 2 (rule 5.6.9), with each round's state counts.
+
+### Example
+
+* Api Key Authentication (Api-Key):
+
+```python
+import rscapi
+from rscapi.models.activity_check_round import ActivityCheckRound
+from rscapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = rscapi.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Api-Key
+configuration.api_key['Api-Key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Api-Key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with rscapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = rscapi.SeasonsApi(api_client)
+    kind = 'kind_example' # str | Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9). (optional)
+    league = 56 # int | League ID. (Default: the default league) (optional)
+    season = 56 # int | Season ID (E.g: 8). (Default: the league's current season) (optional)
+    season_number = 56 # int | Season number to search for. (E.g: 18) (optional)
+
+    try:
+        api_response = await api_instance.seasons_activity_check_rounds_list(kind=kind, league=league, season=season, season_number=season_number)
+        print("The response of SeasonsApi->seasons_activity_check_rounds_list:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling SeasonsApi->seasons_activity_check_rounds_list: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **kind** | **str**| Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9). | [optional] 
+ **league** | **int**| League ID. (Default: the default league) | [optional] 
+ **season** | **int**| Season ID (E.g: 8). (Default: the league&#39;s current season) | [optional] 
+ **season_number** | **int**| Season number to search for. (E.g: 18) | [optional] 
+
+### Return type
+
+[**List[ActivityCheckRound]**](ActivityCheckRound.md)
+
+### Authorization
+
+[Api-Key](../README.md#Api-Key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **seasons_activity_check_rounds_retrieve**
+> ActivityCheckRoundDetail seasons_activity_check_rounds_retrieve(id)
+
+One activity check round. A mid-season round adds `tiers`: each tier's answers
+beside its live free agent pool and rule 5.6.10's one-FA-per-two-teams floor.
+
+### Example
+
+* Api Key Authentication (Api-Key):
+
+```python
+import rscapi
+from rscapi.models.activity_check_round_detail import ActivityCheckRoundDetail
+from rscapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = rscapi.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Api-Key
+configuration.api_key['Api-Key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Api-Key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with rscapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = rscapi.SeasonsApi(api_client)
+    id = 56 # int | A unique integer value identifying this activity check round.
+
+    try:
+        api_response = await api_instance.seasons_activity_check_rounds_retrieve(id)
+        print("The response of SeasonsApi->seasons_activity_check_rounds_retrieve:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling SeasonsApi->seasons_activity_check_rounds_retrieve: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| A unique integer value identifying this activity check round. | 
+
+### Return type
+
+[**ActivityCheckRoundDetail**](ActivityCheckRoundDetail.md)
+
+### Authorization
+
+[Api-Key](../README.md#Api-Key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -260,6 +524,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -324,13 +590,15 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 ### HTTP response details
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | No response body |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -407,6 +675,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -484,6 +754,8 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** |  |  -  |
 **404** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -564,6 +836,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -641,6 +915,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -724,6 +1000,8 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** |  |  -  |
 **404** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -798,6 +1076,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -875,6 +1155,8 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** |  |  -  |
 **404** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -952,6 +1234,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

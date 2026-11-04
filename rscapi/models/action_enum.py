@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class ActionEnum(str, Enum):
     """
-    * `NCH` - Name Change * `TRF` - Transfer * `UPD` - Update * `LNC` - League Notice * `ENC` - Everyone Notice * `GNC` - GM Notice * `TNC` - Trade Notice * `PSG` - Player Signed * `PCT` - Player Cut * `PRS` - Player Re-Signed * `PDR` - Draft Pick Made * `PTR` - Player Traded * `WCW` - Waiver Claim Won * `WCL` - Waiver Claim Lost * `TMF` - Tracker Merge Failed * `TVF` - Tracker Validation Failed * `PSF` - Platform ID Sync Failed * `MPF` - MMR Pull Failed * `MTS` - MMR Tracker Skipped * `TLC` - Tracker Link Conflict * `TKF` - Task Failed * `DJF` - Discord Join Failed
+    * `NCH` - Name Change * `TRF` - Transfer * `UPD` - Update * `LNC` - League Notice * `ENC` - Everyone Notice * `GNC` - GM Notice * `TNC` - Trade Notice * `ACO` - Activity Check Opened * `ACC` - Activity Check Closed * `PSG` - Player Signed * `PCT` - Player Cut * `PRS` - Player Re-Signed * `PDR` - Draft Pick Made * `PTR` - Player Traded * `WCW` - Waiver Claim Won * `WCL` - Waiver Claim Lost * `PIA` - Player Marked Inactive * `PIR` - Inactive Player Returned to Waivers * `TMF` - Tracker Merge Failed * `TVF` - Tracker Validation Failed * `PSF` - Platform ID Sync Failed * `MPF` - MMR Pull Failed * `MTS` - MMR Tracker Skipped * `TLC` - Tracker Link Conflict * `TKF` - Task Failed * `DJF` - Discord Join Failed
     """
 
     """
@@ -33,6 +33,8 @@ class ActionEnum(str, Enum):
     ENC = 'ENC'
     GNC = 'GNC'
     TNC = 'TNC'
+    ACO = 'ACO'
+    ACC = 'ACC'
     PSG = 'PSG'
     PCT = 'PCT'
     PRS = 'PRS'
@@ -40,6 +42,8 @@ class ActionEnum(str, Enum):
     PTR = 'PTR'
     WCW = 'WCW'
     WCL = 'WCL'
+    PIA = 'PIA'
+    PIR = 'PIR'
     TMF = 'TMF'
     TVF = 'TVF'
     PSF = 'PSF'

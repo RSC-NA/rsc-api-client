@@ -104,6 +104,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[FranchiseContracts]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -174,6 +176,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[FranchiseContracts]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -244,6 +248,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[FranchiseContracts]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -382,6 +388,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FranchiseContracts",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -452,6 +460,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FranchiseContracts",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -522,6 +532,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "FranchiseContracts",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -666,6 +678,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[MasterContracts]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -744,6 +758,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[MasterContracts]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -822,6 +838,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[MasterContracts]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -970,6 +988,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "MasterContracts",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1040,6 +1060,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "MasterContracts",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1110,6 +1132,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "MasterContracts",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1242,6 +1266,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[MasterMemberSheet]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1308,6 +1334,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[MasterMemberSheet]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1374,6 +1402,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[MasterMemberSheet]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1507,6 +1537,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "MasterMemberSheet",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1577,6 +1609,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "MasterMemberSheet",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1647,6 +1681,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "MasterMemberSheet",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1796,6 +1832,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[PlayerMMRExport]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1879,6 +1917,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[PlayerMMRExport]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1962,6 +2002,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[PlayerMMRExport]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2132,6 +2174,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PlayerMMRExport",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2219,6 +2263,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PlayerMMRExport",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2306,6 +2352,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PlayerMMRExport",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2462,6 +2510,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TeamsContracts]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2532,6 +2582,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TeamsContracts]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2602,6 +2654,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TeamsContracts]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2740,6 +2794,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TeamsContracts",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2810,6 +2866,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TeamsContracts",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2880,6 +2938,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TeamsContracts",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3012,6 +3072,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerLinksSheet]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3078,6 +3140,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerLinksSheet]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3144,6 +3208,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerLinksSheet]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3277,6 +3343,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLinksSheet",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3347,6 +3415,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLinksSheet",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3417,6 +3487,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLinksSheet",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3565,6 +3637,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerLinksDetailedSheet]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3647,6 +3721,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerLinksDetailedSheet]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3729,6 +3805,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerLinksDetailedSheet]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3882,6 +3960,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLinksDetailedSheet",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3952,6 +4032,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLinksDetailedSheet",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4022,6 +4104,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerLinksDetailedSheet",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4170,6 +4254,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerPeakRow]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4252,6 +4338,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerPeakRow]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4334,6 +4422,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TrackerPeakRow]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4491,6 +4581,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerPeakRow",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4565,6 +4657,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerPeakRow",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4639,6 +4733,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TrackerPeakRow",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4776,6 +4872,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TwosMasterMemberSheet]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4842,6 +4940,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TwosMasterMemberSheet]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -4908,6 +5008,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[TwosMasterMemberSheet]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5041,6 +5143,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TwosMasterMemberSheet",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5111,6 +5215,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TwosMasterMemberSheet",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -5181,6 +5287,8 @@ class CsvApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "TwosMasterMemberSheet",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,

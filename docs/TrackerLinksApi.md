@@ -99,6 +99,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -173,6 +175,8 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -247,6 +251,8 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -327,6 +333,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -407,6 +415,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -473,13 +483,15 @@ void (empty response body)
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: Not defined
+ - **Accept**: application/json
 
 ### HTTP response details
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | No response body |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -552,6 +564,8 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -627,6 +641,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -704,6 +720,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **202** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -780,6 +798,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -872,6 +892,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -951,6 +973,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -990,7 +1014,7 @@ async with rscapi.ApiClient(configuration) as api_client:
     api_instance = rscapi.TrackerLinksApi(api_client)
     active = True # bool | Restrict to trackers belonging to active members. Defaults to **true** -- historical pulls are only needed for members actually in the league. Set false to include inactive members for a backfill or audit. Trackers with no member attached are never served by `next/` either way, since a pull cannot be recorded without one. (optional) (default to True)
     format = 'format_example' # str |  (optional)
-    limit = 56 # int | Number of tracker links to claim (Default: 1, clamped to 25). Returned trackers are claimed: each is stamped with `last_attempt_at`, so successive calls advance through the queue rather than returning the same rows. A claimed tracker is withheld for a cooldown period and then rotates back into its priority rung, so a tracker that cannot be pulled will not block the queue. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or < 1 values return 400. (optional)
+    limit = 56 # int | Number of tracker links to return (Default: 1, clamped to 25). Read-only: nothing is claimed or hidden, so a tracker stays eligible until a pull for it is submitted. Returns a random sample from the highest-priority rung that has work, filling from the next rungs in order when that rung has fewer than `limit` trackers, so concurrent callers rarely get the same trackers. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or < 1 values return 400. (optional)
 
     try:
         api_response = await api_instance.tracker_links_next_list(active=active, format=format, limit=limit)
@@ -1009,7 +1033,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **active** | **bool**| Restrict to trackers belonging to active members. Defaults to **true** -- historical pulls are only needed for members actually in the league. Set false to include inactive members for a backfill or audit. Trackers with no member attached are never served by &#x60;next/&#x60; either way, since a pull cannot be recorded without one. | [optional] [default to True]
  **format** | **str**|  | [optional] 
- **limit** | **int**| Number of tracker links to claim (Default: 1, clamped to 25). Returned trackers are claimed: each is stamped with &#x60;last_attempt_at&#x60;, so successive calls advance through the queue rather than returning the same rows. A claimed tracker is withheld for a cooldown period and then rotates back into its priority rung, so a tracker that cannot be pulled will not block the queue. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or &lt; 1 values return 400. | [optional] 
+ **limit** | **int**| Number of tracker links to return (Default: 1, clamped to 25). Read-only: nothing is claimed or hidden, so a tracker stays eligible until a pull for it is submitted. Returns a random sample from the highest-priority rung that has work, filling from the next rungs in order when that rung has fewer than &#x60;limit&#x60; trackers, so concurrent callers rarely get the same trackers. Priority order is: never pulled, missing season history, stale peak, previously-failed attempts, then scraped-but-empty last. Trackers marked invalid by the nightly account validation are never served. Returns an empty array when nothing is due. Non-integer or &lt; 1 values return 400. | [optional] 
 
 ### Return type
 
@@ -1029,6 +1053,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1105,6 +1131,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1181,6 +1209,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1259,6 +1289,8 @@ Name | Type | Description  | Notes
 **200** |  |  -  |
 **400** |  |  -  |
 **404** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1336,6 +1368,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1410,6 +1444,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1487,6 +1523,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **202** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from rscapi.models.error_code_enum import ErrorCodeEnum
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,8 +31,9 @@ class Error(BaseModel):
     message: StrictStr
     type: StrictStr
     status_code: StrictInt
-    extra: Optional[Dict[str, StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["message", "type", "status_code", "extra"]
+    code: ErrorCodeEnum
+    extra: Optional[Dict[str, Any]] = None
+    __properties: ClassVar[List[str]] = ["message", "type", "status_code", "code", "extra"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,11 +74,6 @@ class Error(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if extra (nullable) is None
-        # and model_fields_set contains the field
-        if self.extra is None and "extra" in self.model_fields_set:
-            _dict['extra'] = None
-
         return _dict
 
     @classmethod
@@ -92,6 +89,7 @@ class Error(BaseModel):
             "message": obj.get("message"),
             "type": obj.get("type"),
             "status_code": obj.get("status_code"),
+            "code": obj.get("code"),
             "extra": obj.get("extra")
         })
         return _obj

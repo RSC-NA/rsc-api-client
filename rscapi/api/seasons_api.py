@@ -15,10 +15,13 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictBool, StrictInt
+from pydantic import Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import List, Optional
 from typing_extensions import Annotated
 from rscapi.models.activity_check import ActivityCheck
+from rscapi.models.activity_check_round import ActivityCheckRound
+from rscapi.models.activity_check_round_detail import ActivityCheckRoundDetail
+from rscapi.models.activity_check_round_open import ActivityCheckRoundOpen
 from rscapi.models.franchise_standings import FranchiseStandings
 from rscapi.models.intent_to_play import IntentToPlay
 from rscapi.models.paginated_activity_check_list import PaginatedActivityCheckList
@@ -49,13 +52,16 @@ class SeasonsApi:
         self,
         completed: Annotated[Optional[StrictBool], Field(description="Check has been completed or not.")] = None,
         discord_id: Annotated[Optional[StrictInt], Field(description="Discord ID of player intent to search for.")] = None,
+        kind: Annotated[Optional[StrictStr], Field(description="Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9). (Default: PD, unless round is given)")] = None,
         league: Annotated[Optional[StrictInt], Field(description="League ID. (Default: the default league)")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
         missing: Annotated[Optional[StrictBool], Field(description="If the player has responded or not.")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="The initial index from which to return the results.")] = None,
         returning_status: Annotated[Optional[StrictBool], Field(description="If the player is returning or not.")] = None,
+        round: Annotated[Optional[StrictInt], Field(description="Activity check round ID. Pins the league and season.")] = None,
         season: Annotated[Optional[StrictInt], Field(description="Season ID (E.g: 8). (Default: the league's current season)")] = None,
         season_number: Annotated[Optional[StrictInt], Field(description="Season number to search for. (E.g: 18)")] = None,
+        state: Annotated[Optional[StrictStr], Field(description="Check state: PN pending, RS responded, IN inactive, LT late (placed on waivers), EX left free agency.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -71,12 +77,14 @@ class SeasonsApi:
     ) -> PaginatedActivityCheckList:
         """seasons_activity_check_list
 
-        List all activity checks for a given season.  For the current season, missing ActivityCheck records are automatically created for active league players who have not yet submitted one. Past seasons are read-only.
+        List all activity checks for a given season.  Without `round` or `kind` this lists the pre-draft check. Pass `round` (or `kind=M1`/`kind=M2`) for a mid-season check. For the current season, a pending pre-draft check is created for every draft-eligible player who has none yet. Past seasons are read-only.
 
         :param completed: Check has been completed or not.
         :type completed: bool
         :param discord_id: Discord ID of player intent to search for.
         :type discord_id: int
+        :param kind: Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9). (Default: PD, unless round is given)
+        :type kind: str
         :param league: League ID. (Default: the default league)
         :type league: int
         :param limit: Number of results to return per page.
@@ -87,10 +95,14 @@ class SeasonsApi:
         :type offset: int
         :param returning_status: If the player is returning or not.
         :type returning_status: bool
+        :param round: Activity check round ID. Pins the league and season.
+        :type round: int
         :param season: Season ID (E.g: 8). (Default: the league's current season)
         :type season: int
         :param season_number: Season number to search for. (E.g: 18)
         :type season_number: int
+        :param state: Check state: PN pending, RS responded, IN inactive, LT late (placed on waivers), EX left free agency.
+        :type state: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -116,13 +128,16 @@ class SeasonsApi:
         _param = self._seasons_activity_check_list_serialize(
             completed=completed,
             discord_id=discord_id,
+            kind=kind,
             league=league,
             limit=limit,
             missing=missing,
             offset=offset,
             returning_status=returning_status,
+            round=round,
             season=season,
             season_number=season_number,
+            state=state,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -131,6 +146,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedActivityCheckList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -148,13 +165,16 @@ class SeasonsApi:
         self,
         completed: Annotated[Optional[StrictBool], Field(description="Check has been completed or not.")] = None,
         discord_id: Annotated[Optional[StrictInt], Field(description="Discord ID of player intent to search for.")] = None,
+        kind: Annotated[Optional[StrictStr], Field(description="Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9). (Default: PD, unless round is given)")] = None,
         league: Annotated[Optional[StrictInt], Field(description="League ID. (Default: the default league)")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
         missing: Annotated[Optional[StrictBool], Field(description="If the player has responded or not.")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="The initial index from which to return the results.")] = None,
         returning_status: Annotated[Optional[StrictBool], Field(description="If the player is returning or not.")] = None,
+        round: Annotated[Optional[StrictInt], Field(description="Activity check round ID. Pins the league and season.")] = None,
         season: Annotated[Optional[StrictInt], Field(description="Season ID (E.g: 8). (Default: the league's current season)")] = None,
         season_number: Annotated[Optional[StrictInt], Field(description="Season number to search for. (E.g: 18)")] = None,
+        state: Annotated[Optional[StrictStr], Field(description="Check state: PN pending, RS responded, IN inactive, LT late (placed on waivers), EX left free agency.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -170,12 +190,14 @@ class SeasonsApi:
     ) -> ApiResponse[PaginatedActivityCheckList]:
         """seasons_activity_check_list
 
-        List all activity checks for a given season.  For the current season, missing ActivityCheck records are automatically created for active league players who have not yet submitted one. Past seasons are read-only.
+        List all activity checks for a given season.  Without `round` or `kind` this lists the pre-draft check. Pass `round` (or `kind=M1`/`kind=M2`) for a mid-season check. For the current season, a pending pre-draft check is created for every draft-eligible player who has none yet. Past seasons are read-only.
 
         :param completed: Check has been completed or not.
         :type completed: bool
         :param discord_id: Discord ID of player intent to search for.
         :type discord_id: int
+        :param kind: Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9). (Default: PD, unless round is given)
+        :type kind: str
         :param league: League ID. (Default: the default league)
         :type league: int
         :param limit: Number of results to return per page.
@@ -186,10 +208,14 @@ class SeasonsApi:
         :type offset: int
         :param returning_status: If the player is returning or not.
         :type returning_status: bool
+        :param round: Activity check round ID. Pins the league and season.
+        :type round: int
         :param season: Season ID (E.g: 8). (Default: the league's current season)
         :type season: int
         :param season_number: Season number to search for. (E.g: 18)
         :type season_number: int
+        :param state: Check state: PN pending, RS responded, IN inactive, LT late (placed on waivers), EX left free agency.
+        :type state: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -215,13 +241,16 @@ class SeasonsApi:
         _param = self._seasons_activity_check_list_serialize(
             completed=completed,
             discord_id=discord_id,
+            kind=kind,
             league=league,
             limit=limit,
             missing=missing,
             offset=offset,
             returning_status=returning_status,
+            round=round,
             season=season,
             season_number=season_number,
+            state=state,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -230,6 +259,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedActivityCheckList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -247,13 +278,16 @@ class SeasonsApi:
         self,
         completed: Annotated[Optional[StrictBool], Field(description="Check has been completed or not.")] = None,
         discord_id: Annotated[Optional[StrictInt], Field(description="Discord ID of player intent to search for.")] = None,
+        kind: Annotated[Optional[StrictStr], Field(description="Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9). (Default: PD, unless round is given)")] = None,
         league: Annotated[Optional[StrictInt], Field(description="League ID. (Default: the default league)")] = None,
         limit: Annotated[Optional[StrictInt], Field(description="Number of results to return per page.")] = None,
         missing: Annotated[Optional[StrictBool], Field(description="If the player has responded or not.")] = None,
         offset: Annotated[Optional[StrictInt], Field(description="The initial index from which to return the results.")] = None,
         returning_status: Annotated[Optional[StrictBool], Field(description="If the player is returning or not.")] = None,
+        round: Annotated[Optional[StrictInt], Field(description="Activity check round ID. Pins the league and season.")] = None,
         season: Annotated[Optional[StrictInt], Field(description="Season ID (E.g: 8). (Default: the league's current season)")] = None,
         season_number: Annotated[Optional[StrictInt], Field(description="Season number to search for. (E.g: 18)")] = None,
+        state: Annotated[Optional[StrictStr], Field(description="Check state: PN pending, RS responded, IN inactive, LT late (placed on waivers), EX left free agency.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -269,12 +303,14 @@ class SeasonsApi:
     ) -> RESTResponseType:
         """seasons_activity_check_list
 
-        List all activity checks for a given season.  For the current season, missing ActivityCheck records are automatically created for active league players who have not yet submitted one. Past seasons are read-only.
+        List all activity checks for a given season.  Without `round` or `kind` this lists the pre-draft check. Pass `round` (or `kind=M1`/`kind=M2`) for a mid-season check. For the current season, a pending pre-draft check is created for every draft-eligible player who has none yet. Past seasons are read-only.
 
         :param completed: Check has been completed or not.
         :type completed: bool
         :param discord_id: Discord ID of player intent to search for.
         :type discord_id: int
+        :param kind: Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9). (Default: PD, unless round is given)
+        :type kind: str
         :param league: League ID. (Default: the default league)
         :type league: int
         :param limit: Number of results to return per page.
@@ -285,10 +321,14 @@ class SeasonsApi:
         :type offset: int
         :param returning_status: If the player is returning or not.
         :type returning_status: bool
+        :param round: Activity check round ID. Pins the league and season.
+        :type round: int
         :param season: Season ID (E.g: 8). (Default: the league's current season)
         :type season: int
         :param season_number: Season number to search for. (E.g: 18)
         :type season_number: int
+        :param state: Check state: PN pending, RS responded, IN inactive, LT late (placed on waivers), EX left free agency.
+        :type state: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -314,13 +354,16 @@ class SeasonsApi:
         _param = self._seasons_activity_check_list_serialize(
             completed=completed,
             discord_id=discord_id,
+            kind=kind,
             league=league,
             limit=limit,
             missing=missing,
             offset=offset,
             returning_status=returning_status,
+            round=round,
             season=season,
             season_number=season_number,
+            state=state,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -329,6 +372,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "PaginatedActivityCheckList",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -341,13 +386,16 @@ class SeasonsApi:
         self,
         completed,
         discord_id,
+        kind,
         league,
         limit,
         missing,
         offset,
         returning_status,
+        round,
         season,
         season_number,
+        state,
         _request_auth,
         _content_type,
         _headers,
@@ -378,6 +426,10 @@ class SeasonsApi:
             
             _query_params.append(('discord_id', discord_id))
             
+        if kind is not None:
+            
+            _query_params.append(('kind', kind))
+            
         if league is not None:
             
             _query_params.append(('league', league))
@@ -398,6 +450,10 @@ class SeasonsApi:
             
             _query_params.append(('returning_status', returning_status))
             
+        if round is not None:
+            
+            _query_params.append(('round', round))
+            
         if season is not None:
             
             _query_params.append(('season', season))
@@ -405,6 +461,10 @@ class SeasonsApi:
         if season_number is not None:
             
             _query_params.append(('season_number', season_number))
+            
+        if state is not None:
+            
+            _query_params.append(('state', state))
             
         # process the header parameters
         # process the form parameters
@@ -497,6 +557,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ActivityCheck",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -563,6 +625,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ActivityCheck",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -629,6 +693,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "ActivityCheck",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -702,6 +768,887 @@ class SeasonsApi:
 
 
     @validate_call
+    async def seasons_activity_check_rounds_create(
+        self,
+        activity_check_round_open: ActivityCheckRoundOpen,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ActivityCheckRoundDetail:
+        """seasons_activity_check_rounds_create
+
+        Open mid-season activity check M1 or M2 (rule 5.6.9) for the league's current season. Every free agent is checked. They have 5 days to answer through the member activity check endpoint; a free agent who does not is marked inactive, and an answer within 2 weeks of opening puts them on waivers. The executor must be a league admin.
+
+        :param activity_check_round_open: (required)
+        :type activity_check_round_open: ActivityCheckRoundOpen
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._seasons_activity_check_rounds_create_serialize(
+            activity_check_round_open=activity_check_round_open,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "ActivityCheckRoundDetail",
+            '400': "Error",
+            '403': "Error",
+            '404': "Error",
+            '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def seasons_activity_check_rounds_create_with_http_info(
+        self,
+        activity_check_round_open: ActivityCheckRoundOpen,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ActivityCheckRoundDetail]:
+        """seasons_activity_check_rounds_create
+
+        Open mid-season activity check M1 or M2 (rule 5.6.9) for the league's current season. Every free agent is checked. They have 5 days to answer through the member activity check endpoint; a free agent who does not is marked inactive, and an answer within 2 weeks of opening puts them on waivers. The executor must be a league admin.
+
+        :param activity_check_round_open: (required)
+        :type activity_check_round_open: ActivityCheckRoundOpen
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._seasons_activity_check_rounds_create_serialize(
+            activity_check_round_open=activity_check_round_open,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "ActivityCheckRoundDetail",
+            '400': "Error",
+            '403': "Error",
+            '404': "Error",
+            '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def seasons_activity_check_rounds_create_without_preload_content(
+        self,
+        activity_check_round_open: ActivityCheckRoundOpen,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """seasons_activity_check_rounds_create
+
+        Open mid-season activity check M1 or M2 (rule 5.6.9) for the league's current season. Every free agent is checked. They have 5 days to answer through the member activity check endpoint; a free agent who does not is marked inactive, and an answer within 2 weeks of opening puts them on waivers. The executor must be a league admin.
+
+        :param activity_check_round_open: (required)
+        :type activity_check_round_open: ActivityCheckRoundOpen
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._seasons_activity_check_rounds_create_serialize(
+            activity_check_round_open=activity_check_round_open,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "ActivityCheckRoundDetail",
+            '400': "Error",
+            '403': "Error",
+            '404': "Error",
+            '409': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _seasons_activity_check_rounds_create_serialize(
+        self,
+        activity_check_round_open,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if activity_check_round_open is not None:
+            _body_params = activity_check_round_open
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json', 
+                        'application/x-www-form-urlencoded', 
+                        'multipart/form-data'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'Api-Key'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/seasons/activity_check_rounds/',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    async def seasons_activity_check_rounds_list(
+        self,
+        kind: Annotated[Optional[StrictStr], Field(description="Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9).")] = None,
+        league: Annotated[Optional[StrictInt], Field(description="League ID. (Default: the default league)")] = None,
+        season: Annotated[Optional[StrictInt], Field(description="Season ID (E.g: 8). (Default: the league's current season)")] = None,
+        season_number: Annotated[Optional[StrictInt], Field(description="Season number to search for. (E.g: 18)")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> List[ActivityCheckRound]:
+        """seasons_activity_check_rounds_list
+
+        List a season's activity check rounds: the pre-draft check and mid-season checks 1 and 2 (rule 5.6.9), with each round's state counts.
+
+        :param kind: Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9).
+        :type kind: str
+        :param league: League ID. (Default: the default league)
+        :type league: int
+        :param season: Season ID (E.g: 8). (Default: the league's current season)
+        :type season: int
+        :param season_number: Season number to search for. (E.g: 18)
+        :type season_number: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._seasons_activity_check_rounds_list_serialize(
+            kind=kind,
+            league=league,
+            season=season,
+            season_number=season_number,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[ActivityCheckRound]",
+            '4XX': "Error",
+            '5XX': "Error",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def seasons_activity_check_rounds_list_with_http_info(
+        self,
+        kind: Annotated[Optional[StrictStr], Field(description="Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9).")] = None,
+        league: Annotated[Optional[StrictInt], Field(description="League ID. (Default: the default league)")] = None,
+        season: Annotated[Optional[StrictInt], Field(description="Season ID (E.g: 8). (Default: the league's current season)")] = None,
+        season_number: Annotated[Optional[StrictInt], Field(description="Season number to search for. (E.g: 18)")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[List[ActivityCheckRound]]:
+        """seasons_activity_check_rounds_list
+
+        List a season's activity check rounds: the pre-draft check and mid-season checks 1 and 2 (rule 5.6.9), with each round's state counts.
+
+        :param kind: Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9).
+        :type kind: str
+        :param league: League ID. (Default: the default league)
+        :type league: int
+        :param season: Season ID (E.g: 8). (Default: the league's current season)
+        :type season: int
+        :param season_number: Season number to search for. (E.g: 18)
+        :type season_number: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._seasons_activity_check_rounds_list_serialize(
+            kind=kind,
+            league=league,
+            season=season,
+            season_number=season_number,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[ActivityCheckRound]",
+            '4XX': "Error",
+            '5XX': "Error",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def seasons_activity_check_rounds_list_without_preload_content(
+        self,
+        kind: Annotated[Optional[StrictStr], Field(description="Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9).")] = None,
+        league: Annotated[Optional[StrictInt], Field(description="League ID. (Default: the default league)")] = None,
+        season: Annotated[Optional[StrictInt], Field(description="Season ID (E.g: 8). (Default: the league's current season)")] = None,
+        season_number: Annotated[Optional[StrictInt], Field(description="Season number to search for. (E.g: 18)")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """seasons_activity_check_rounds_list
+
+        List a season's activity check rounds: the pre-draft check and mid-season checks 1 and 2 (rule 5.6.9), with each round's state counts.
+
+        :param kind: Round kind: PD (pre-draft), M1 or M2 (mid-season, rule 5.6.9).
+        :type kind: str
+        :param league: League ID. (Default: the default league)
+        :type league: int
+        :param season: Season ID (E.g: 8). (Default: the league's current season)
+        :type season: int
+        :param season_number: Season number to search for. (E.g: 18)
+        :type season_number: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._seasons_activity_check_rounds_list_serialize(
+            kind=kind,
+            league=league,
+            season=season,
+            season_number=season_number,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "List[ActivityCheckRound]",
+            '4XX': "Error",
+            '5XX': "Error",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _seasons_activity_check_rounds_list_serialize(
+        self,
+        kind,
+        league,
+        season,
+        season_number,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        if kind is not None:
+            
+            _query_params.append(('kind', kind))
+            
+        if league is not None:
+            
+            _query_params.append(('league', league))
+            
+        if season is not None:
+            
+            _query_params.append(('season', season))
+            
+        if season_number is not None:
+            
+            _query_params.append(('season_number', season_number))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'Api-Key'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/seasons/activity_check_rounds/',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    async def seasons_activity_check_rounds_retrieve(
+        self,
+        id: Annotated[StrictInt, Field(description="A unique integer value identifying this activity check round.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ActivityCheckRoundDetail:
+        """seasons_activity_check_rounds_retrieve
+
+        One activity check round. A mid-season round adds `tiers`: each tier's answers beside its live free agent pool and rule 5.6.10's one-FA-per-two-teams floor.
+
+        :param id: A unique integer value identifying this activity check round. (required)
+        :type id: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._seasons_activity_check_rounds_retrieve_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ActivityCheckRoundDetail",
+            '4XX': "Error",
+            '5XX': "Error",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    async def seasons_activity_check_rounds_retrieve_with_http_info(
+        self,
+        id: Annotated[StrictInt, Field(description="A unique integer value identifying this activity check round.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ActivityCheckRoundDetail]:
+        """seasons_activity_check_rounds_retrieve
+
+        One activity check round. A mid-season round adds `tiers`: each tier's answers beside its live free agent pool and rule 5.6.10's one-FA-per-two-teams floor.
+
+        :param id: A unique integer value identifying this activity check round. (required)
+        :type id: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._seasons_activity_check_rounds_retrieve_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ActivityCheckRoundDetail",
+            '4XX': "Error",
+            '5XX': "Error",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        await response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    async def seasons_activity_check_rounds_retrieve_without_preload_content(
+        self,
+        id: Annotated[StrictInt, Field(description="A unique integer value identifying this activity check round.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """seasons_activity_check_rounds_retrieve
+
+        One activity check round. A mid-season round adds `tiers`: each tier's answers beside its live free agent pool and rule 5.6.10's one-FA-per-two-teams floor.
+
+        :param id: A unique integer value identifying this activity check round. (required)
+        :type id: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._seasons_activity_check_rounds_retrieve_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ActivityCheckRoundDetail",
+            '4XX': "Error",
+            '5XX': "Error",
+        }
+        response_data = await self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _seasons_activity_check_rounds_retrieve_serialize(
+        self,
+        id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'Api-Key'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/seasons/activity_check_rounds/{id}/',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     async def seasons_create(
         self,
         season_write: SeasonWrite,
@@ -755,6 +1702,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Season",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -821,6 +1770,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Season",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -887,6 +1838,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '201': "Season",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1028,6 +1981,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1094,6 +2049,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1160,6 +2117,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '204': None,
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1200,6 +2159,13 @@ class SeasonsApi:
         # process the body parameter
 
 
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
 
 
         # authentication setting
@@ -1280,6 +2246,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[FranchiseStandings]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1347,6 +2315,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[FranchiseStandings]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1414,6 +2384,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[FranchiseStandings]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1542,6 +2514,8 @@ class SeasonsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Season",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1610,6 +2584,8 @@ class SeasonsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Season",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1678,6 +2654,8 @@ class SeasonsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Season",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1815,6 +2793,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Season]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1890,6 +2870,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Season]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -1965,6 +2947,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[Season]",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2107,6 +3091,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Season",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2177,6 +3163,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Season",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2247,6 +3235,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Season",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2405,6 +3395,8 @@ class SeasonsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[IntentToPlay]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2485,6 +3477,8 @@ class SeasonsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[IntentToPlay]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2565,6 +3559,8 @@ class SeasonsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "List[IntentToPlay]",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2706,6 +3702,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Season",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2772,6 +3770,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Season",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2838,6 +3838,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Season",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -2966,6 +3968,8 @@ class SeasonsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Season",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3034,6 +4038,8 @@ class SeasonsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Season",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3102,6 +4108,8 @@ class SeasonsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Season",
             '404': "Error",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3234,6 +4242,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Season",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3304,6 +4314,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Season",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
@@ -3374,6 +4386,8 @@ class SeasonsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "Season",
+            '4XX': "Error",
+            '5XX': "Error",
         }
         response_data = await self.api_client.call_api(
             *_param,
