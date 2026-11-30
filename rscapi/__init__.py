@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.4.0"
+__version__ = "2.4.1"
 
 # Define package exports
 __all__ = [
@@ -52,10 +52,13 @@ __all__ = [
     "ActivityRequest",
     "BaseTeam",
     "BulkMMRSchemaSubmission",
+    "CalendarPhaseEnum",
     "CategoryEnum",
     "ConferenceEnum",
     "CreateMemberInput",
     "CutSignInput",
+    "DateSourceEnum",
+    "DeadlineOccurrence",
     "Deleted",
     "DivisionEnum",
     "DraftInput",
@@ -138,6 +141,7 @@ __all__ = [
     "MemberUpdate",
     "NameChangeHistory",
     "NewOrReturningEnum",
+    "NextSeason",
     "PaginatedActivityCheckList",
     "PaginatedDraftPickListList",
     "PaginatedElevatedRoleList",
@@ -194,9 +198,14 @@ __all__ = [
     "RegionPreferenceEnum",
     "SBVResult",
     "Season",
+    "SeasonDate",
+    "SeasonDates",
+    "SeasonDeadline",
+    "SeasonDeadlines",
     "SeasonDraftList",
     "SeasonDraftPickList",
     "SeasonLeague",
+    "SeasonRef",
     "SeasonSchedule",
     "SeasonTierData",
     "SeasonWrite",
@@ -297,10 +306,13 @@ from rscapi.models.activity_check_round_tier import ActivityCheckRoundTier as Ac
 from rscapi.models.activity_request import ActivityRequest as ActivityRequest
 from rscapi.models.base_team import BaseTeam as BaseTeam
 from rscapi.models.bulk_mmr_schema_submission import BulkMMRSchemaSubmission as BulkMMRSchemaSubmission
+from rscapi.models.calendar_phase_enum import CalendarPhaseEnum as CalendarPhaseEnum
 from rscapi.models.category_enum import CategoryEnum as CategoryEnum
 from rscapi.models.conference_enum import ConferenceEnum as ConferenceEnum
 from rscapi.models.create_member_input import CreateMemberInput as CreateMemberInput
 from rscapi.models.cut_sign_input import CutSignInput as CutSignInput
+from rscapi.models.date_source_enum import DateSourceEnum as DateSourceEnum
+from rscapi.models.deadline_occurrence import DeadlineOccurrence as DeadlineOccurrence
 from rscapi.models.deleted import Deleted as Deleted
 from rscapi.models.division_enum import DivisionEnum as DivisionEnum
 from rscapi.models.draft_input import DraftInput as DraftInput
@@ -383,6 +395,7 @@ from rscapi.models.member_transfer_request import MemberTransferRequest as Membe
 from rscapi.models.member_update import MemberUpdate as MemberUpdate
 from rscapi.models.name_change_history import NameChangeHistory as NameChangeHistory
 from rscapi.models.new_or_returning_enum import NewOrReturningEnum as NewOrReturningEnum
+from rscapi.models.next_season import NextSeason as NextSeason
 from rscapi.models.paginated_activity_check_list import PaginatedActivityCheckList as PaginatedActivityCheckList
 from rscapi.models.paginated_draft_pick_list_list import PaginatedDraftPickListList as PaginatedDraftPickListList
 from rscapi.models.paginated_elevated_role_list import PaginatedElevatedRoleList as PaginatedElevatedRoleList
@@ -439,9 +452,14 @@ from rscapi.models.referrer_enum import ReferrerEnum as ReferrerEnum
 from rscapi.models.region_preference_enum import RegionPreferenceEnum as RegionPreferenceEnum
 from rscapi.models.sbv_result import SBVResult as SBVResult
 from rscapi.models.season import Season as Season
+from rscapi.models.season_date import SeasonDate as SeasonDate
+from rscapi.models.season_dates import SeasonDates as SeasonDates
+from rscapi.models.season_deadline import SeasonDeadline as SeasonDeadline
+from rscapi.models.season_deadlines import SeasonDeadlines as SeasonDeadlines
 from rscapi.models.season_draft_list import SeasonDraftList as SeasonDraftList
 from rscapi.models.season_draft_pick_list import SeasonDraftPickList as SeasonDraftPickList
 from rscapi.models.season_league import SeasonLeague as SeasonLeague
+from rscapi.models.season_ref import SeasonRef as SeasonRef
 from rscapi.models.season_schedule import SeasonSchedule as SeasonSchedule
 from rscapi.models.season_tier_data import SeasonTierData as SeasonTierData
 from rscapi.models.season_write import SeasonWrite as SeasonWrite

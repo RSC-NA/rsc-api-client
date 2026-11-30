@@ -9473,6 +9473,140 @@
                 }
             }
         },
+        "/seasons/{id}/dates/": {
+            "get": {
+                "operationId": "seasons_dates_retrieve",
+                "description": "Every date of the season the ?dates post shows: stored season dates, dates the rulebook derives from them, and admin-entered events. A date whose inputs are not stored yet is null.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this season.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "seasons"
+                ],
+                "security": [
+                    {
+                        "Api-Key": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SeasonDates"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "4XX": {
+                        "description": "Client error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "5XX": {
+                        "description": "Server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/seasons/{id}/deadlines/": {
+            "get": {
+                "operationId": "seasons_deadlines_retrieve",
+                "description": "Every rulebook deadline the ?deadlines post shows, in relative words and as this season's times.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this season.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "seasons"
+                ],
+                "security": [
+                    {
+                        "Api-Key": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SeasonDeadlines"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "4XX": {
+                        "description": "Client error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "5XX": {
+                        "description": "Server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/seasons/{id}/franchise_standings/": {
             "get": {
                 "operationId": "seasons_franchise_standings_list",
@@ -16609,6 +16743,16 @@
                     "name"
                 ]
             },
+            "CalendarPhaseEnum": {
+                "enum": [
+                    "OFF",
+                    "PRE",
+                    "REG",
+                    "PST"
+                ],
+                "type": "string",
+                "description": "* `OFF` - Offseason\n* `PRE` - Preseason\n* `REG` - Regular season\n* `PST` - Postseason"
+            },
             "CategoryEnum": {
                 "enum": [
                     "OBJ",
@@ -16684,6 +16828,33 @@
                     "executor",
                     "league",
                     "sign_player"
+                ]
+            },
+            "DateSourceEnum": {
+                "enum": [
+                    "rule",
+                    "stored",
+                    "event"
+                ],
+                "type": "string",
+                "description": "* `rule` - Computed from a rulebook rule\n* `stored` - A season field as stored\n* `event` - An admin-entered season event"
+            },
+            "DeadlineOccurrence": {
+                "type": "object",
+                "properties": {
+                    "at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "tier": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "at",
+                    "tier"
                 ]
             },
             "Deleted": {
@@ -19579,6 +19750,25 @@
                 ],
                 "type": "string",
                 "description": "* `NEW` - New Player\n* `FORMER` - Returning Player"
+            },
+            "NextSeason": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "number": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "signups_open": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true
+                    }
+                }
             },
             "PaginatedActivityCheckList": {
                 "type": "object",
@@ -22874,6 +23064,148 @@
                     "season_tier_data"
                 ]
             },
+            "SeasonDate": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "description": "Stable per rule; an admin-entered event is event_<id>"
+                    },
+                    "phase": {
+                        "$ref": "#/components/schemas/CalendarPhaseEnum"
+                    },
+                    "at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true,
+                        "description": "Null when an input the date needs is not stored yet"
+                    },
+                    "all_day": {
+                        "type": "boolean",
+                        "description": "The date matters, not the time, which is midnight"
+                    },
+                    "tier": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Set on a per-tier date"
+                    },
+                    "rule": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Rulebook section, such as 5.9.1.1"
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "source": {
+                        "$ref": "#/components/schemas/DateSourceEnum"
+                    }
+                },
+                "required": [
+                    "all_day",
+                    "at",
+                    "key",
+                    "label",
+                    "phase",
+                    "rule",
+                    "source",
+                    "tier"
+                ]
+            },
+            "SeasonDates": {
+                "type": "object",
+                "properties": {
+                    "season": {
+                        "$ref": "#/components/schemas/SeasonRef"
+                    },
+                    "timezone": {
+                        "type": "string",
+                        "description": "The zone every time is given in"
+                    },
+                    "dates": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SeasonDate"
+                        },
+                        "description": "By phase, then time, with unknown times last"
+                    },
+                    "days_off_known": {
+                        "type": "boolean",
+                        "description": "False until the regular season schedule is imported"
+                    },
+                    "next_season": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/NextSeason"
+                            }
+                        ],
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "dates",
+                    "days_off_known",
+                    "next_season",
+                    "season",
+                    "timezone"
+                ]
+            },
+            "SeasonDeadline": {
+                "type": "object",
+                "properties": {
+                    "key": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string",
+                        "description": "The rule in relative words"
+                    },
+                    "rule": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "occurrences": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/DeadlineOccurrence"
+                        },
+                        "description": "Empty for a standing rule"
+                    },
+                    "label": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "description",
+                    "key",
+                    "label",
+                    "occurrences",
+                    "rule"
+                ]
+            },
+            "SeasonDeadlines": {
+                "type": "object",
+                "properties": {
+                    "season": {
+                        "$ref": "#/components/schemas/SeasonRef"
+                    },
+                    "timezone": {
+                        "type": "string",
+                        "description": "The zone every time is given in"
+                    },
+                    "deadlines": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SeasonDeadline"
+                        }
+                    }
+                },
+                "required": [
+                    "deadlines",
+                    "season",
+                    "timezone"
+                ]
+            },
             "SeasonDraftList": {
                 "type": "object",
                 "properties": {
@@ -22912,6 +23244,19 @@
                         "readOnly": true
                     },
                     "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    }
+                }
+            },
+            "SeasonRef": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "number": {
                         "type": "integer",
                         "readOnly": true
                     }

@@ -10,6 +10,8 @@ Method | HTTP request | Description
 [**seasons_activity_check_rounds_list**](SeasonsApi.md#seasons_activity_check_rounds_list) | **GET** /seasons/activity_check_rounds/ | 
 [**seasons_activity_check_rounds_retrieve**](SeasonsApi.md#seasons_activity_check_rounds_retrieve) | **GET** /seasons/activity_check_rounds/{id}/ | 
 [**seasons_create**](SeasonsApi.md#seasons_create) | **POST** /seasons/ | 
+[**seasons_dates_retrieve**](SeasonsApi.md#seasons_dates_retrieve) | **GET** /seasons/{id}/dates/ | 
+[**seasons_deadlines_retrieve**](SeasonsApi.md#seasons_deadlines_retrieve) | **GET** /seasons/{id}/deadlines/ | 
 [**seasons_destroy**](SeasonsApi.md#seasons_destroy) | **DELETE** /seasons/{id}/ | 
 [**seasons_franchise_standings_list**](SeasonsApi.md#seasons_franchise_standings_list) | **GET** /seasons/{id}/franchise_standings/ | 
 [**seasons_league_season_retrieve**](SeasonsApi.md#seasons_league_season_retrieve) | **GET** /seasons/league_season/ | 
@@ -524,6 +526,164 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **seasons_dates_retrieve**
+> SeasonDates seasons_dates_retrieve(id)
+
+Every date of the season the ?dates post shows: stored season dates, dates the rulebook derives from them, and admin-entered events. A date whose inputs are not stored yet is null.
+
+### Example
+
+* Api Key Authentication (Api-Key):
+
+```python
+import rscapi
+from rscapi.models.season_dates import SeasonDates
+from rscapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = rscapi.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Api-Key
+configuration.api_key['Api-Key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Api-Key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with rscapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = rscapi.SeasonsApi(api_client)
+    id = 56 # int | A unique integer value identifying this season.
+
+    try:
+        api_response = await api_instance.seasons_dates_retrieve(id)
+        print("The response of SeasonsApi->seasons_dates_retrieve:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling SeasonsApi->seasons_dates_retrieve: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| A unique integer value identifying this season. | 
+
+### Return type
+
+[**SeasonDates**](SeasonDates.md)
+
+### Authorization
+
+[Api-Key](../README.md#Api-Key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+**404** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **seasons_deadlines_retrieve**
+> SeasonDeadlines seasons_deadlines_retrieve(id)
+
+Every rulebook deadline the ?deadlines post shows, in relative words and as this season's times.
+
+### Example
+
+* Api Key Authentication (Api-Key):
+
+```python
+import rscapi
+from rscapi.models.season_deadlines import SeasonDeadlines
+from rscapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = rscapi.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Api-Key
+configuration.api_key['Api-Key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Api-Key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with rscapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = rscapi.SeasonsApi(api_client)
+    id = 56 # int | A unique integer value identifying this season.
+
+    try:
+        api_response = await api_instance.seasons_deadlines_retrieve(id)
+        print("The response of SeasonsApi->seasons_deadlines_retrieve:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling SeasonsApi->seasons_deadlines_retrieve: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| A unique integer value identifying this season. | 
+
+### Return type
+
+[**SeasonDeadlines**](SeasonDeadlines.md)
+
+### Authorization
+
+[Api-Key](../README.md#Api-Key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+**404** |  |  -  |
 **4XX** | Client error |  -  |
 **5XX** | Server error |  -  |
 

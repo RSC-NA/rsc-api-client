@@ -1,6 +1,6 @@
 [project]
 name = "rscapi"
-version = "2.4.0"
+version = "2.4.1"
 description = "RSC API Docs"
 authors = [
   {name = "OpenAPI Generator Community",email = "team@openapitools.org"},
