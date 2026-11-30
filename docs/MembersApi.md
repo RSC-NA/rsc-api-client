@@ -6,6 +6,8 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**members_accounts_retrieve**](MembersApi.md#members_accounts_retrieve) | **GET** /members/{id}/accounts/ | 
 [**members_activity_check_create**](MembersApi.md#members_activity_check_create) | **POST** /members/{id}/activity_check/ | 
+[**members_ban_create**](MembersApi.md#members_ban_create) | **POST** /members/{id}/ban/ | 
+[**members_bans_list**](MembersApi.md#members_bans_list) | **GET** /members/{id}/bans/ | 
 [**members_contract_status_retrieve**](MembersApi.md#members_contract_status_retrieve) | **GET** /members/{id}/contract_status/ | 
 [**members_create**](MembersApi.md#members_create) | **POST** /members/ | 
 [**members_destroy**](MembersApi.md#members_destroy) | **DELETE** /members/{id}/ | 
@@ -28,6 +30,7 @@ Method | HTTP request | Description
 [**members_signup_create**](MembersApi.md#members_signup_create) | **POST** /members/{id}/signup/ | 
 [**members_stats_retrieve**](MembersApi.md#members_stats_retrieve) | **GET** /members/{id}/stats/ | 
 [**members_transfer_account_create**](MembersApi.md#members_transfer_account_create) | **POST** /members/{id}/transfer_account/ | 
+[**members_unban_create**](MembersApi.md#members_unban_create) | **POST** /members/{id}/unban/ | 
 [**members_update**](MembersApi.md#members_update) | **PUT** /members/{id}/ | 
 [**members_update_discord_id_create**](MembersApi.md#members_update_discord_id_create) | **POST** /members/{id}/update_discord_id/ | 
 
@@ -194,6 +197,173 @@ Name | Type | Description  | Notes
 **404** |  |  -  |
 **403** |  |  -  |
 **400** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **members_ban_create**
+> MemberBanResult members_ban_create(id, member_ban_request)
+
+Ban a member. A league ban flips their unrostered current and upcoming league player rows to Banned and lists the rostered ones it leaves for an admin to release.
+
+### Example
+
+* Api Key Authentication (Api-Key):
+
+```python
+import rscapi
+from rscapi.models.member_ban_request import MemberBanRequest
+from rscapi.models.member_ban_result import MemberBanResult
+from rscapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = rscapi.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Api-Key
+configuration.api_key['Api-Key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Api-Key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with rscapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = rscapi.MembersApi(api_client)
+    id = 56 # int | A unique integer value identifying this user.
+    member_ban_request = rscapi.MemberBanRequest() # MemberBanRequest | 
+
+    try:
+        api_response = await api_instance.members_ban_create(id, member_ban_request)
+        print("The response of MembersApi->members_ban_create:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling MembersApi->members_ban_create: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| A unique integer value identifying this user. | 
+ **member_ban_request** | [**MemberBanRequest**](MemberBanRequest.md)|  | 
+
+### Return type
+
+[**MemberBanResult**](MemberBanResult.md)
+
+### Authorization
+
+[Api-Key](../README.md#Api-Key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json, application/x-www-form-urlencoded, multipart/form-data
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** |  |  -  |
+**400** |  |  -  |
+**403** |  |  -  |
+**404** |  |  -  |
+**409** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **members_bans_list**
+> List[MemberBan] members_bans_list(id, kind=kind)
+
+The member's ban history, newest first. Admins only: the notes are moderation detail.
+
+### Example
+
+* Api Key Authentication (Api-Key):
+
+```python
+import rscapi
+from rscapi.models.member_ban import MemberBan
+from rscapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = rscapi.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Api-Key
+configuration.api_key['Api-Key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Api-Key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with rscapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = rscapi.MembersApi(api_client)
+    id = 56 # int | A unique integer value identifying this user.
+    kind = 'kind_example' # str | * `LG` - League (optional)
+
+    try:
+        api_response = await api_instance.members_bans_list(id, kind=kind)
+        print("The response of MembersApi->members_bans_list:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling MembersApi->members_bans_list: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| A unique integer value identifying this user. | 
+ **kind** | **str**| * &#x60;LG&#x60; - League | [optional] 
+
+### Return type
+
+[**List[MemberBan]**](MemberBan.md)
+
+### Authorization
+
+[Api-Key](../README.md#Api-Key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+**403** |  |  -  |
+**404** |  |  -  |
 **4XX** | Client error |  -  |
 **5XX** | Server error |  -  |
 
@@ -1133,7 +1303,7 @@ Name | Type | Description  | Notes
 # **members_make_player_create**
 > LeaguePlayer members_make_player_create(id, league_player_signup)
 
-Make a player a league player
+Make a player a league player. Refused for a member under a league ban.
 
 ### Example
 
@@ -1206,6 +1376,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** |  |  -  |
+**403** |  |  -  |
 **4XX** | Client error |  -  |
 **5XX** | Server error |  -  |
 
@@ -2076,6 +2247,91 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **202** |  |  -  |
 **400** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **members_unban_create**
+> MemberBan members_unban_create(id, member_unban_request)
+
+Lift the member's active ban of a kind. To change a ban, unban and then ban again.
+
+### Example
+
+* Api Key Authentication (Api-Key):
+
+```python
+import rscapi
+from rscapi.models.member_ban import MemberBan
+from rscapi.models.member_unban_request import MemberUnbanRequest
+from rscapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = rscapi.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Api-Key
+configuration.api_key['Api-Key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Api-Key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with rscapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = rscapi.MembersApi(api_client)
+    id = 56 # int | A unique integer value identifying this user.
+    member_unban_request = rscapi.MemberUnbanRequest() # MemberUnbanRequest | 
+
+    try:
+        api_response = await api_instance.members_unban_create(id, member_unban_request)
+        print("The response of MembersApi->members_unban_create:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling MembersApi->members_unban_create: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| A unique integer value identifying this user. | 
+ **member_unban_request** | [**MemberUnbanRequest**](MemberUnbanRequest.md)|  | 
+
+### Return type
+
+[**MemberBan**](MemberBan.md)
+
+### Authorization
+
+[Api-Key](../README.md#Api-Key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json, application/x-www-form-urlencoded, multipart/form-data
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+**400** |  |  -  |
+**403** |  |  -  |
+**404** |  |  -  |
+**409** |  |  -  |
 **4XX** | Client error |  -  |
 **5XX** | Server error |  -  |
 

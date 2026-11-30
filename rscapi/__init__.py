@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.4.1"
+__version__ = "2.5.0"
 
 # Define package exports
 __all__ = [
@@ -50,6 +50,8 @@ __all__ = [
     "ActivityCheckRoundOpen",
     "ActivityCheckRoundTier",
     "ActivityRequest",
+    "BanKindEnum",
+    "BanStateEnum",
     "BaseTeam",
     "BulkMMRSchemaSubmission",
     "CalendarPhaseEnum",
@@ -133,11 +135,15 @@ __all__ = [
     "MatchTypeEnum",
     "MatchUpdate",
     "Member",
+    "MemberBan",
+    "MemberBanRequest",
+    "MemberBanResult",
     "MemberIntent",
     "MemberIntentData",
     "MemberLeagueDropRequest",
     "MemberTracker",
     "MemberTransferRequest",
+    "MemberUnbanRequest",
     "MemberUpdate",
     "NameChangeHistory",
     "NewOrReturningEnum",
@@ -304,6 +310,8 @@ from rscapi.models.activity_check_round_detail import ActivityCheckRoundDetail a
 from rscapi.models.activity_check_round_open import ActivityCheckRoundOpen as ActivityCheckRoundOpen
 from rscapi.models.activity_check_round_tier import ActivityCheckRoundTier as ActivityCheckRoundTier
 from rscapi.models.activity_request import ActivityRequest as ActivityRequest
+from rscapi.models.ban_kind_enum import BanKindEnum as BanKindEnum
+from rscapi.models.ban_state_enum import BanStateEnum as BanStateEnum
 from rscapi.models.base_team import BaseTeam as BaseTeam
 from rscapi.models.bulk_mmr_schema_submission import BulkMMRSchemaSubmission as BulkMMRSchemaSubmission
 from rscapi.models.calendar_phase_enum import CalendarPhaseEnum as CalendarPhaseEnum
@@ -387,11 +395,15 @@ from rscapi.models.match_team import MatchTeam as MatchTeam
 from rscapi.models.match_type_enum import MatchTypeEnum as MatchTypeEnum
 from rscapi.models.match_update import MatchUpdate as MatchUpdate
 from rscapi.models.member import Member as Member
+from rscapi.models.member_ban import MemberBan as MemberBan
+from rscapi.models.member_ban_request import MemberBanRequest as MemberBanRequest
+from rscapi.models.member_ban_result import MemberBanResult as MemberBanResult
 from rscapi.models.member_intent import MemberIntent as MemberIntent
 from rscapi.models.member_intent_data import MemberIntentData as MemberIntentData
 from rscapi.models.member_league_drop_request import MemberLeagueDropRequest as MemberLeagueDropRequest
 from rscapi.models.member_tracker import MemberTracker as MemberTracker
 from rscapi.models.member_transfer_request import MemberTransferRequest as MemberTransferRequest
+from rscapi.models.member_unban_request import MemberUnbanRequest as MemberUnbanRequest
 from rscapi.models.member_update import MemberUpdate as MemberUpdate
 from rscapi.models.name_change_history import NameChangeHistory as NameChangeHistory
 from rscapi.models.new_or_returning_enum import NewOrReturningEnum as NewOrReturningEnum

@@ -3270,6 +3270,8 @@
                                 "NCH",
                                 "TRF",
                                 "UPD",
+                                "MBN",
+                                "MUB",
                                 "LNC",
                                 "ENC",
                                 "GNC",
@@ -3298,6 +3300,8 @@
                                 "NCH": "Name Change",
                                 "TRF": "Transfer",
                                 "UPD": "Update",
+                                "MBN": "Member Banned",
+                                "MUB": "Member Unbanned",
                                 "LNC": "League Notice",
                                 "ENC": "Everyone Notice",
                                 "GNC": "GM Notice",
@@ -7221,6 +7225,215 @@
                 }
             }
         },
+        "/members/{id}/ban/": {
+            "post": {
+                "operationId": "members_ban_create",
+                "description": "Ban a member. A league ban flips their unrostered current and upcoming league player rows to Banned and lists the rostered ones it leaves for an admin to release.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this user.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "members"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MemberBanRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MemberBanRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MemberBanRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "Api-Key": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MemberBanResult"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "409": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "4XX": {
+                        "description": "Client error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "5XX": {
+                        "description": "Server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/members/{id}/bans/": {
+            "get": {
+                "operationId": "members_bans_list",
+                "description": "The member's ban history, newest first. Admins only: the notes are moderation detail.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this user.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "kind",
+                        "schema": {
+                            "enum": [
+                                "LG"
+                            ],
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "description": "* `LG` - League"
+                    }
+                ],
+                "tags": [
+                    "members"
+                ],
+                "security": [
+                    {
+                        "Api-Key": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/MemberBan"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "4XX": {
+                        "description": "Client error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "5XX": {
+                        "description": "Server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/members/{id}/contract_status/": {
             "get": {
                 "operationId": "members_contract_status_retrieve",
@@ -7452,7 +7665,7 @@
         "/members/{id}/make_player/": {
             "post": {
                 "operationId": "members_make_player_create",
-                "description": "Make a player a league player",
+                "description": "Make a player a league player. Refused for a member under a league ban.",
                 "parameters": [
                     {
                         "in": "path",
@@ -7498,6 +7711,16 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/LeaguePlayer"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
                                 }
                             }
                         },
@@ -8334,6 +8557,123 @@
                         "description": ""
                     },
                     "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "4XX": {
+                        "description": "Client error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "5XX": {
+                        "description": "Server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/members/{id}/unban/": {
+            "post": {
+                "operationId": "members_unban_create",
+                "description": "Lift the member's active ban of a kind. To change a ban, unban and then ban again.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this user.",
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "members"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MemberUnbanRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MemberUnbanRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MemberUnbanRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "Api-Key": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MemberBan"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "409": {
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -16352,6 +16692,8 @@
                     "NCH",
                     "TRF",
                     "UPD",
+                    "MBN",
+                    "MUB",
                     "LNC",
                     "ENC",
                     "GNC",
@@ -16377,7 +16719,7 @@
                     "DJF"
                 ],
                 "type": "string",
-                "description": "* `NCH` - Name Change\n* `TRF` - Transfer\n* `UPD` - Update\n* `LNC` - League Notice\n* `ENC` - Everyone Notice\n* `GNC` - GM Notice\n* `TNC` - Trade Notice\n* `ACO` - Activity Check Opened\n* `ACC` - Activity Check Closed\n* `PSG` - Player Signed\n* `PCT` - Player Cut\n* `PRS` - Player Re-Signed\n* `PDR` - Draft Pick Made\n* `PTR` - Player Traded\n* `WCW` - Waiver Claim Won\n* `WCL` - Waiver Claim Lost\n* `PIA` - Player Marked Inactive\n* `PIR` - Inactive Player Returned to Waivers\n* `TMF` - Tracker Merge Failed\n* `TVF` - Tracker Validation Failed\n* `PSF` - Platform ID Sync Failed\n* `MPF` - MMR Pull Failed\n* `MTS` - MMR Tracker Skipped\n* `TLC` - Tracker Link Conflict\n* `TKF` - Task Failed\n* `DJF` - Discord Join Failed"
+                "description": "* `NCH` - Name Change\n* `TRF` - Transfer\n* `UPD` - Update\n* `MBN` - Member Banned\n* `MUB` - Member Unbanned\n* `LNC` - League Notice\n* `ENC` - Everyone Notice\n* `GNC` - GM Notice\n* `TNC` - Trade Notice\n* `ACO` - Activity Check Opened\n* `ACC` - Activity Check Closed\n* `PSG` - Player Signed\n* `PCT` - Player Cut\n* `PRS` - Player Re-Signed\n* `PDR` - Draft Pick Made\n* `PTR` - Player Traded\n* `WCW` - Waiver Claim Won\n* `WCL` - Waiver Claim Lost\n* `PIA` - Player Marked Inactive\n* `PIR` - Inactive Player Returned to Waivers\n* `TMF` - Tracker Merge Failed\n* `TVF` - Tracker Validation Failed\n* `PSF` - Platform ID Sync Failed\n* `MPF` - MMR Pull Failed\n* `MTS` - MMR Tracker Skipped\n* `TLC` - Tracker Link Conflict\n* `TKF` - Task Failed\n* `DJF` - Discord Join Failed"
             },
             "ActivityCheck": {
                 "type": "object",
@@ -16726,6 +17068,22 @@
                     "league",
                     "returning_status"
                 ]
+            },
+            "BanKindEnum": {
+                "enum": [
+                    "LG"
+                ],
+                "type": "string",
+                "description": "* `LG` - League"
+            },
+            "BanStateEnum": {
+                "enum": [
+                    "active",
+                    "expired",
+                    "lifted"
+                ],
+                "type": "string",
+                "description": "* `active` - Active\n* `expired` - Expired\n* `lifted` - Lifted"
             },
             "BaseTeam": {
                 "type": "object",
@@ -17478,6 +17836,9 @@
                     "signups_closed",
                     "tracker_error",
                     "tracker_link_error",
+                    "member_banned",
+                    "member_already_banned",
+                    "member_not_banned",
                     "transaction_error",
                     "admin_override_forbidden",
                     "player_not_in_league",
@@ -17486,7 +17847,7 @@
                     "cut_min_match_days"
                 ],
                 "type": "string",
-                "description": "* `parse_error` - Parse Error\n* `authentication_failed` - Authentication Failed\n* `not_authenticated` - Not Authenticated\n* `permission_denied` - Permission Denied\n* `not_found` - Not Found\n* `method_not_allowed` - Method Not Allowed\n* `not_acceptable` - Not Acceptable\n* `unsupported_media_type` - Unsupported Media Type\n* `throttled` - Throttled\n* `error` - Error\n* `validation_error` - Validation Error\n* `server_error` - Server Error\n* `conflict` - Conflict\n* `service_unavailable` - Service Unavailable\n* `missing_parameter` - Missing Parameter\n* `invalid_parameter` - Invalid Parameter\n* `invalid_image` - Invalid Image\n* `processing_error` - Processing Error\n* `league_mismatch` - League Mismatch\n* `overlapping_tier_bands` - Overlapping Tier Bands\n* `intent_conflict` - Intent Conflict\n* `signup_failed` - Signup Failed\n* `no_signup_season` - No Signup Season\n* `signups_closed` - Signups Closed\n* `tracker_error` - Tracker Error\n* `tracker_link_error` - Tracker Link Error\n* `transaction_error` - Transaction Error\n* `admin_override_forbidden` - Admin Override Forbidden\n* `player_not_in_league` - Player Not In League\n* `cut_past_transactions_end` - Cut Past Transactions End\n* `cut_past_offseason_deadline` - Cut Past Offseason Deadline\n* `cut_min_match_days` - Cut Min Match Days"
+                "description": "* `parse_error` - Parse Error\n* `authentication_failed` - Authentication Failed\n* `not_authenticated` - Not Authenticated\n* `permission_denied` - Permission Denied\n* `not_found` - Not Found\n* `method_not_allowed` - Method Not Allowed\n* `not_acceptable` - Not Acceptable\n* `unsupported_media_type` - Unsupported Media Type\n* `throttled` - Throttled\n* `error` - Error\n* `validation_error` - Validation Error\n* `server_error` - Server Error\n* `conflict` - Conflict\n* `service_unavailable` - Service Unavailable\n* `missing_parameter` - Missing Parameter\n* `invalid_parameter` - Invalid Parameter\n* `invalid_image` - Invalid Image\n* `processing_error` - Processing Error\n* `league_mismatch` - League Mismatch\n* `overlapping_tier_bands` - Overlapping Tier Bands\n* `intent_conflict` - Intent Conflict\n* `signup_failed` - Signup Failed\n* `no_signup_season` - No Signup Season\n* `signups_closed` - Signups Closed\n* `tracker_error` - Tracker Error\n* `tracker_link_error` - Tracker Link Error\n* `member_banned` - Member Banned\n* `member_already_banned` - Member Already Banned\n* `member_not_banned` - Member Not Banned\n* `transaction_error` - Transaction Error\n* `admin_override_forbidden` - Admin Override Forbidden\n* `player_not_in_league` - Player Not In League\n* `cut_past_transactions_end` - Cut Past Transactions End\n* `cut_past_offseason_deadline` - Cut Past Offseason Deadline\n* `cut_min_match_days` - Cut Min Match Days"
             },
             "FlaggedMatch": {
                 "type": "object",
@@ -19603,6 +19964,133 @@
                     "username"
                 ]
             },
+            "MemberBan": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "member": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/SimpleMember"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "kind": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/BanKindEnum"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "note": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "banned_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    },
+                    "expires_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true,
+                        "description": "Empty for a permanent ban."
+                    },
+                    "banned_by": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/SimpleMember"
+                            }
+                        ],
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "lifted_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "lifted_by": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/SimpleMember"
+                            }
+                        ],
+                        "readOnly": true,
+                        "nullable": true
+                    },
+                    "lift_note": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "state": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/BanStateEnum"
+                            }
+                        ],
+                        "readOnly": true
+                    }
+                }
+            },
+            "MemberBanRequest": {
+                "type": "object",
+                "properties": {
+                    "kind": {
+                        "$ref": "#/components/schemas/BanKindEnum"
+                    },
+                    "note": {
+                        "type": "string",
+                        "description": "Why the member is banned. Staff only; never shown to the member."
+                    },
+                    "expires_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true,
+                        "description": "When the ban ends. Null for a permanent ban."
+                    },
+                    "executor": {
+                        "type": "integer",
+                        "maximum": 9223372036854775807,
+                        "minimum": 0,
+                        "format": "int64",
+                        "description": "Discord ID of the admin issuing the ban."
+                    }
+                },
+                "required": [
+                    "executor",
+                    "expires_at",
+                    "kind",
+                    "note"
+                ]
+            },
+            "MemberBanResult": {
+                "type": "object",
+                "properties": {
+                    "ban": {
+                        "$ref": "#/components/schemas/MemberBan"
+                    },
+                    "unchanged_players": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/LeaguePlayer"
+                        },
+                        "description": "The member's current or upcoming league player rows that hold a roster spot. A ban leaves these as they are, so an admin can release the player."
+                    }
+                },
+                "required": [
+                    "ban",
+                    "unchanged_players"
+                ]
+            },
             "MemberIntent": {
                 "type": "object",
                 "properties": {
@@ -19700,6 +20188,29 @@
                 },
                 "required": [
                     "new_account"
+                ]
+            },
+            "MemberUnbanRequest": {
+                "type": "object",
+                "properties": {
+                    "kind": {
+                        "$ref": "#/components/schemas/BanKindEnum"
+                    },
+                    "note": {
+                        "type": "string",
+                        "default": ""
+                    },
+                    "executor": {
+                        "type": "integer",
+                        "maximum": 9223372036854775807,
+                        "minimum": 0,
+                        "format": "int64",
+                        "description": "Discord ID of the admin lifting the ban."
+                    }
+                },
+                "required": [
+                    "executor",
+                    "kind"
                 ]
             },
             "MemberUpdate": {

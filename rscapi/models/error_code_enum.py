@@ -20,7 +20,7 @@ from typing_extensions import Self
 
 class ErrorCodeEnum(str, Enum):
     """
-    * `parse_error` - Parse Error * `authentication_failed` - Authentication Failed * `not_authenticated` - Not Authenticated * `permission_denied` - Permission Denied * `not_found` - Not Found * `method_not_allowed` - Method Not Allowed * `not_acceptable` - Not Acceptable * `unsupported_media_type` - Unsupported Media Type * `throttled` - Throttled * `error` - Error * `validation_error` - Validation Error * `server_error` - Server Error * `conflict` - Conflict * `service_unavailable` - Service Unavailable * `missing_parameter` - Missing Parameter * `invalid_parameter` - Invalid Parameter * `invalid_image` - Invalid Image * `processing_error` - Processing Error * `league_mismatch` - League Mismatch * `overlapping_tier_bands` - Overlapping Tier Bands * `intent_conflict` - Intent Conflict * `signup_failed` - Signup Failed * `no_signup_season` - No Signup Season * `signups_closed` - Signups Closed * `tracker_error` - Tracker Error * `tracker_link_error` - Tracker Link Error * `transaction_error` - Transaction Error * `admin_override_forbidden` - Admin Override Forbidden * `player_not_in_league` - Player Not In League * `cut_past_transactions_end` - Cut Past Transactions End * `cut_past_offseason_deadline` - Cut Past Offseason Deadline * `cut_min_match_days` - Cut Min Match Days
+    * `parse_error` - Parse Error * `authentication_failed` - Authentication Failed * `not_authenticated` - Not Authenticated * `permission_denied` - Permission Denied * `not_found` - Not Found * `method_not_allowed` - Method Not Allowed * `not_acceptable` - Not Acceptable * `unsupported_media_type` - Unsupported Media Type * `throttled` - Throttled * `error` - Error * `validation_error` - Validation Error * `server_error` - Server Error * `conflict` - Conflict * `service_unavailable` - Service Unavailable * `missing_parameter` - Missing Parameter * `invalid_parameter` - Invalid Parameter * `invalid_image` - Invalid Image * `processing_error` - Processing Error * `league_mismatch` - League Mismatch * `overlapping_tier_bands` - Overlapping Tier Bands * `intent_conflict` - Intent Conflict * `signup_failed` - Signup Failed * `no_signup_season` - No Signup Season * `signups_closed` - Signups Closed * `tracker_error` - Tracker Error * `tracker_link_error` - Tracker Link Error * `member_banned` - Member Banned * `member_already_banned` - Member Already Banned * `member_not_banned` - Member Not Banned * `transaction_error` - Transaction Error * `admin_override_forbidden` - Admin Override Forbidden * `player_not_in_league` - Player Not In League * `cut_past_transactions_end` - Cut Past Transactions End * `cut_past_offseason_deadline` - Cut Past Offseason Deadline * `cut_min_match_days` - Cut Min Match Days
     """
 
     """
@@ -52,6 +52,9 @@ class ErrorCodeEnum(str, Enum):
     SIGNUPS_CLOSED = 'signups_closed'
     TRACKER_ERROR = 'tracker_error'
     TRACKER_LINK_ERROR = 'tracker_link_error'
+    MEMBER_BANNED = 'member_banned'
+    MEMBER_ALREADY_BANNED = 'member_already_banned'
+    MEMBER_NOT_BANNED = 'member_not_banned'
     TRANSACTION_ERROR = 'transaction_error'
     ADMIN_OVERRIDE_FORBIDDEN = 'admin_override_forbidden'
     PLAYER_NOT_IN_LEAGUE = 'player_not_in_league'
