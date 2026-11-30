@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
-from rscapi.models.league_player import LeaguePlayer
 from rscapi.models.member_ban import MemberBan
+from rscapi.models.transaction_response import TransactionResponse
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,8 +30,8 @@ class MemberBanResult(BaseModel):
     MemberBanResult
     """ # noqa: E501
     ban: MemberBan
-    unchanged_players: List[LeaguePlayer] = Field(description="The member's current or upcoming league player rows that hold a roster spot. A ban leaves these as they are, so an admin can release the player.")
-    __properties: ClassVar[List[str]] = ["ban", "unchanged_players"]
+    transactions: List[TransactionResponse] = Field(description="The roster releases the ban made. Each is a BAN transaction for one of the member's current or upcoming league player rows that was on a team.")
+    __properties: ClassVar[List[str]] = ["ban", "transactions"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -75,13 +75,13 @@ class MemberBanResult(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of ban
         if self.ban:
             _dict['ban'] = self.ban.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of each item in unchanged_players (list)
+        # override the default output from pydantic by calling `to_dict()` of each item in transactions (list)
         _items = []
-        if self.unchanged_players:
-            for _item_unchanged_players in self.unchanged_players:
-                if _item_unchanged_players:
-                    _items.append(_item_unchanged_players.to_dict())
-            _dict['unchanged_players'] = _items
+        if self.transactions:
+            for _item_transactions in self.transactions:
+                if _item_transactions:
+                    _items.append(_item_transactions.to_dict())
+            _dict['transactions'] = _items
         return _dict
 
     @classmethod
@@ -95,7 +95,7 @@ class MemberBanResult(BaseModel):
 
         _obj = cls.model_validate({
             "ban": MemberBan.from_dict(obj["ban"]) if obj.get("ban") is not None else None,
-            "unchanged_players": [LeaguePlayer.from_dict(_item) for _item in obj["unchanged_players"]] if obj.get("unchanged_players") is not None else None
+            "transactions": [TransactionResponse.from_dict(_item) for _item in obj["transactions"]] if obj.get("transactions") is not None else None
         })
         return _obj
 

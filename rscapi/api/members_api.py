@@ -657,7 +657,7 @@ class MembersApi:
     ) -> MemberBanResult:
         """members_ban_create
 
-        Ban a member. A league ban flips their unrostered current and upcoming league player rows to Banned and lists the rostered ones it leaves for an admin to release.
+        Ban a member. A league ban flips their current and upcoming league player rows to Banned and releases any row on a team from its roster. The response lists the BAN transactions those releases recorded.
 
         :param id: A unique integer value identifying this user. (required)
         :type id: int
@@ -734,7 +734,7 @@ class MembersApi:
     ) -> ApiResponse[MemberBanResult]:
         """members_ban_create
 
-        Ban a member. A league ban flips their unrostered current and upcoming league player rows to Banned and lists the rostered ones it leaves for an admin to release.
+        Ban a member. A league ban flips their current and upcoming league player rows to Banned and releases any row on a team from its roster. The response lists the BAN transactions those releases recorded.
 
         :param id: A unique integer value identifying this user. (required)
         :type id: int
@@ -811,7 +811,7 @@ class MembersApi:
     ) -> RESTResponseType:
         """members_ban_create
 
-        Ban a member. A league ban flips their unrostered current and upcoming league player rows to Banned and lists the rostered ones it leaves for an admin to release.
+        Ban a member. A league ban flips their current and upcoming league player rows to Banned and releases any row on a team from its roster. The response lists the BAN transactions those releases recorded.
 
         :param id: A unique integer value identifying this user. (required)
         :type id: int

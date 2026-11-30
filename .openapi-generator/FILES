@@ -504,10 +504,4 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
-test/test_ban_kind_enum.py
-test/test_ban_state_enum.py
-test/test_member_ban.py
-test/test_member_ban_request.py
-test/test_member_ban_result.py
-test/test_member_unban_request.py
 tox.ini

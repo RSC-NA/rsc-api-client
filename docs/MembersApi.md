@@ -205,7 +205,7 @@ Name | Type | Description  | Notes
 # **members_ban_create**
 > MemberBanResult members_ban_create(id, member_ban_request)
 
-Ban a member. A league ban flips their unrostered current and upcoming league player rows to Banned and lists the rostered ones it leaves for an admin to release.
+Ban a member. A league ban flips their current and upcoming league player rows to Banned and releases any row on a team from its roster. The response lists the BAN transactions those releases recorded.
 
 ### Example
 

@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ban** | [**MemberBan**](MemberBan.md) |  | 
-**unchanged_players** | [**List[LeaguePlayer]**](LeaguePlayer.md) | The member&#39;s current or upcoming league player rows that hold a roster spot. A ban leaves these as they are, so an admin can release the player. | 
+**transactions** | [**List[TransactionResponse]**](TransactionResponse.md) | The roster releases the ban made. Each is a BAN transaction for one of the member&#39;s current or upcoming league player rows that was on a team. | 
 
 ## Example
 

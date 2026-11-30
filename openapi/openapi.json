@@ -7228,7 +7228,7 @@
         "/members/{id}/ban/": {
             "post": {
                 "operationId": "members_ban_create",
-                "description": "Ban a member. A league ban flips their unrostered current and upcoming league player rows to Banned and lists the rostered ones it leaves for an admin to release.",
+                "description": "Ban a member. A league ban flips their current and upcoming league player rows to Banned and releases any row on a team from its roster. The response lists the BAN transactions those releases recorded.",
                 "parameters": [
                     {
                         "in": "path",
@@ -15541,6 +15541,7 @@
                             "type": "string",
                             "enum": [
                                 "AIR",
+                                "BAN",
                                 "CUT",
                                 "DFT",
                                 "ICT",
@@ -15563,7 +15564,7 @@
                                 "WVR"
                             ]
                         },
-                        "description": "Filter based on a specific transaction Type.\n\n* `AIR` - AGM Inactive Reserve\n* `CUT` - Cut\n* `DFT` - Draft Player\n* `IR` - Inactive Reserve\n* `INT` - Intent to Play\n* `ICT` - Cut from IR\n* `IRT` - IR Return\n* `NON` - Invalid Transaction\n* `PCH` - Patched Player\n* `PKU` - Pickup\n* `PTD` - Player Trade\n* `PRO` - Promotion\n* `RLG` - Relegation\n* `RES` - Re-sign\n* `RET` - Retire\n* `SGN` - Sign Up\n* `PSG` - Permanent FA Sign Up\n* `SUB` - Substitution\n* `TMP` - Temporary Free Agent\n* `TRD` - Trade\n* `WVR` - Waiver Release"
+                        "description": "Filter based on a specific transaction Type.\n\n* `AIR` - AGM Inactive Reserve\n* `BAN` - Ban\n* `CUT` - Cut\n* `DFT` - Draft Player\n* `IR` - Inactive Reserve\n* `INT` - Intent to Play\n* `ICT` - Cut from IR\n* `IRT` - IR Return\n* `NON` - Invalid Transaction\n* `PCH` - Patched Player\n* `PKU` - Pickup\n* `PTD` - Player Trade\n* `PRO` - Promotion\n* `RLG` - Relegation\n* `RES` - Re-sign\n* `RET` - Retire\n* `SGN` - Sign Up\n* `PSG` - Permanent FA Sign Up\n* `SUB` - Substitution\n* `TMP` - Temporary Free Agent\n* `TRD` - Trade\n* `WVR` - Waiver Release"
                     }
                 ],
                 "tags": [
@@ -20078,17 +20079,17 @@
                     "ban": {
                         "$ref": "#/components/schemas/MemberBan"
                     },
-                    "unchanged_players": {
+                    "transactions": {
                         "type": "array",
                         "items": {
-                            "$ref": "#/components/schemas/LeaguePlayer"
+                            "$ref": "#/components/schemas/TransactionResponse"
                         },
-                        "description": "The member's current or upcoming league player rows that hold a roster spot. A ban leaves these as they are, so an admin can release the player."
+                        "description": "The roster releases the ban made. Each is a BAN transaction for one of the member's current or upcoming league player rows that was on a team."
                     }
                 },
                 "required": [
                     "ban",
-                    "unchanged_players"
+                    "transactions"
                 ]
             },
             "MemberIntent": {
@@ -25299,6 +25300,7 @@
             "TransactionResponseTypeEnum": {
                 "enum": [
                     "AIR",
+                    "BAN",
                     "CUT",
                     "DFT",
                     "IR",
@@ -25321,7 +25323,7 @@
                     "WVR"
                 ],
                 "type": "string",
-                "description": "* `AIR` - AGM Inactive Reserve\n* `CUT` - Cut\n* `DFT` - Draft Player\n* `IR` - Inactive Reserve\n* `INT` - Intent to Play\n* `ICT` - Cut from IR\n* `IRT` - IR Return\n* `NON` - Invalid Transaction\n* `PCH` - Patched Player\n* `PKU` - Pickup\n* `PTD` - Player Trade\n* `PRO` - Promotion\n* `RLG` - Relegation\n* `RES` - Re-sign\n* `RET` - Retire\n* `SGN` - Sign Up\n* `PSG` - Permanent FA Sign Up\n* `SUB` - Substitution\n* `TMP` - Temporary Free Agent\n* `TRD` - Trade\n* `WVR` - Waiver Release"
+                "description": "* `AIR` - AGM Inactive Reserve\n* `BAN` - Ban\n* `CUT` - Cut\n* `DFT` - Draft Player\n* `IR` - Inactive Reserve\n* `INT` - Intent to Play\n* `ICT` - Cut from IR\n* `IRT` - IR Return\n* `NON` - Invalid Transaction\n* `PCH` - Patched Player\n* `PKU` - Pickup\n* `PTD` - Player Trade\n* `PRO` - Promotion\n* `RLG` - Relegation\n* `RES` - Re-sign\n* `RET` - Retire\n* `SGN` - Sign Up\n* `PSG` - Permanent FA Sign Up\n* `SUB` - Substitution\n* `TMP` - Temporary Free Agent\n* `TRD` - Trade\n* `WVR` - Waiver Release"
             },
             "TransactionTeam": {
                 "type": "object",
