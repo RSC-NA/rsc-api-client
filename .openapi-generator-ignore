@@ -27,3 +27,6 @@
 .travis.yml
 .gitlab-ci.yml
 git_push.sh
+
+# Hand-maintained (action versions, fail-fast); the generator's template is stale.
+.github/workflows/python.yml
