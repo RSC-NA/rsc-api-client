@@ -518,11 +518,4 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
-test/test_franchise_pick_board.py
-test/test_pick_board_franchise.py
-test/test_pick_board_pick.py
-test/test_pick_board_round.py
-test/test_pick_board_season.py
-test/test_pick_board_tier.py
-test/test_pick_status_enum.py
 tox.ini
