@@ -2879,6 +2879,99 @@
                 }
             }
         },
+        "/franchises/{id}/pick-board/": {
+            "get": {
+                "operationId": "franchises_pick_board_retrieve",
+                "description": "Every draft pick the franchise holds for a season, as a board: a column per tier, a row per round. Each pick is `own`, `acquired` (origin names the franchise it started with), or `traded_away` (one the franchise started with, now held by another).\n\nTiers appear where the franchise holds or originated a pick; every round of a tier is listed, empty or not. Legacy picks with no recorded origin cannot be shown as traded away.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "A unique integer value identifying this franchise.",
+                        "required": true
+                    },
+                    {
+                        "in": "query",
+                        "name": "season",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "Season ID, within the league. (Default: the league's current season)"
+                    },
+                    {
+                        "in": "query",
+                        "name": "season_number",
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "description": "Season number, within the league. Ignored when `season` is given."
+                    }
+                ],
+                "tags": [
+                    "franchises"
+                ],
+                "security": [
+                    {
+                        "Api-Key": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/FranchisePickBoard"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "400": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "4XX": {
+                        "description": "Client error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "5XX": {
+                        "description": "Server error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/franchises/{id}/rebrand/": {
             "put": {
                 "operationId": "franchises_rebrand_update",
@@ -18198,6 +18291,40 @@
                     }
                 }
             },
+            "FranchisePickBoard": {
+                "type": "object",
+                "properties": {
+                    "season": {
+                        "$ref": "#/components/schemas/PickBoardSeason"
+                    },
+                    "franchise": {
+                        "$ref": "#/components/schemas/PickBoardFranchise"
+                    },
+                    "own": {
+                        "type": "integer"
+                    },
+                    "acquired": {
+                        "type": "integer"
+                    },
+                    "traded_away": {
+                        "type": "integer"
+                    },
+                    "tiers": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PickBoardTier"
+                        }
+                    }
+                },
+                "required": [
+                    "acquired",
+                    "franchise",
+                    "own",
+                    "season",
+                    "tiers",
+                    "traded_away"
+                ]
+            },
             "FranchiseRebrand": {
                 "type": "object",
                 "properties": {
@@ -21247,6 +21374,138 @@
                     "region_preference",
                     "tracker_links"
                 ]
+            },
+            "PickBoardFranchise": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "prefix": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "id",
+                    "name",
+                    "prefix"
+                ]
+            },
+            "PickBoardPick": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "round": {
+                        "type": "integer"
+                    },
+                    "number": {
+                        "type": "integer",
+                        "nullable": true,
+                        "description": "Null until the draft order is set."
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/PickStatusEnum"
+                    },
+                    "origin": {
+                        "type": "string",
+                        "description": "Prefix of the franchise the pick started with."
+                    },
+                    "holder": {
+                        "type": "string",
+                        "description": "Prefix of the franchise holding the pick now."
+                    }
+                },
+                "required": [
+                    "holder",
+                    "id",
+                    "number",
+                    "origin",
+                    "round",
+                    "status"
+                ]
+            },
+            "PickBoardRound": {
+                "type": "object",
+                "properties": {
+                    "round": {
+                        "type": "integer"
+                    },
+                    "picks": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PickBoardPick"
+                        }
+                    }
+                },
+                "required": [
+                    "picks",
+                    "round"
+                ]
+            },
+            "PickBoardSeason": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "number": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "id",
+                    "number"
+                ]
+            },
+            "PickBoardTier": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "position": {
+                        "type": "integer"
+                    },
+                    "held": {
+                        "type": "integer",
+                        "description": "Own and acquired picks in this tier."
+                    },
+                    "over_limit": {
+                        "type": "boolean",
+                        "description": "Holding more than 7 picks in this tier. Rule 5.2.2.5 applies the limit at the end of the offseason transaction period, so being over before then is allowed."
+                    },
+                    "rounds": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/PickBoardRound"
+                        }
+                    }
+                },
+                "required": [
+                    "held",
+                    "id",
+                    "name",
+                    "over_limit",
+                    "position",
+                    "rounds"
+                ]
+            },
+            "PickStatusEnum": {
+                "enum": [
+                    "own",
+                    "acquired",
+                    "traded_away"
+                ],
+                "type": "string",
+                "description": "* `own` - Own\n* `acquired` - Acquired\n* `traded_away` - Traded away"
             },
             "PickTransactionUpdates": {
                 "type": "object",

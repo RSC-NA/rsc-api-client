@@ -53,6 +53,7 @@ docs/FranchiseGM.md
 docs/FranchiseLeague.md
 docs/FranchiseList.md
 docs/FranchiseLogo.md
+docs/FranchisePickBoard.md
 docs/FranchiseRebrand.md
 docs/FranchiseStandings.md
 docs/FranchiseTeam.md
@@ -145,6 +146,12 @@ docs/PatchedTrackerStatus.md
 docs/PendingSeries.md
 docs/PendingSeriesFeeder.md
 docs/PermFASignupDetails.md
+docs/PickBoardFranchise.md
+docs/PickBoardPick.md
+docs/PickBoardRound.md
+docs/PickBoardSeason.md
+docs/PickBoardTier.md
+docs/PickStatusEnum.md
 docs/PickTransactionUpdates.md
 docs/PlatformEnum.md
 docs/PlayableMatchTypeEnum.md
@@ -319,6 +326,7 @@ rscapi/models/franchise_gm.py
 rscapi/models/franchise_league.py
 rscapi/models/franchise_list.py
 rscapi/models/franchise_logo.py
+rscapi/models/franchise_pick_board.py
 rscapi/models/franchise_rebrand.py
 rscapi/models/franchise_standings.py
 rscapi/models/franchise_team.py
@@ -404,6 +412,12 @@ rscapi/models/patched_tracker_status.py
 rscapi/models/pending_series.py
 rscapi/models/pending_series_feeder.py
 rscapi/models/perm_fa_signup_details.py
+rscapi/models/pick_board_franchise.py
+rscapi/models/pick_board_pick.py
+rscapi/models/pick_board_round.py
+rscapi/models/pick_board_season.py
+rscapi/models/pick_board_tier.py
+rscapi/models/pick_status_enum.py
 rscapi/models/pick_transaction_updates.py
 rscapi/models/platform_enum.py
 rscapi/models/playable_match_type_enum.py
@@ -504,4 +518,11 @@ setup.cfg
 setup.py
 test-requirements.txt
 test/__init__.py
+test/test_franchise_pick_board.py
+test/test_pick_board_franchise.py
+test/test_pick_board_pick.py
+test/test_pick_board_round.py
+test/test_pick_board_season.py
+test/test_pick_board_tier.py
+test/test_pick_status_enum.py
 tox.ini

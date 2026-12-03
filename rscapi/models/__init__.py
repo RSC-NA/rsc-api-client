@@ -62,6 +62,7 @@ from rscapi.models.franchise_gm import FranchiseGM
 from rscapi.models.franchise_league import FranchiseLeague
 from rscapi.models.franchise_list import FranchiseList
 from rscapi.models.franchise_logo import FranchiseLogo
+from rscapi.models.franchise_pick_board import FranchisePickBoard
 from rscapi.models.franchise_rebrand import FranchiseRebrand
 from rscapi.models.franchise_standings import FranchiseStandings
 from rscapi.models.franchise_team import FranchiseTeam
@@ -147,6 +148,12 @@ from rscapi.models.patched_tracker_status import PatchedTrackerStatus
 from rscapi.models.pending_series import PendingSeries
 from rscapi.models.pending_series_feeder import PendingSeriesFeeder
 from rscapi.models.perm_fa_signup_details import PermFASignupDetails
+from rscapi.models.pick_board_franchise import PickBoardFranchise
+from rscapi.models.pick_board_pick import PickBoardPick
+from rscapi.models.pick_board_round import PickBoardRound
+from rscapi.models.pick_board_season import PickBoardSeason
+from rscapi.models.pick_board_tier import PickBoardTier
+from rscapi.models.pick_status_enum import PickStatusEnum
 from rscapi.models.pick_transaction_updates import PickTransactionUpdates
 from rscapi.models.platform_enum import PlatformEnum
 from rscapi.models.playable_match_type_enum import PlayableMatchTypeEnum

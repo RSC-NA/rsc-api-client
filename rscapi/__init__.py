@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.6.0"
+__version__ = "2.7.0"
 
 # Define package exports
 __all__ = [
@@ -92,6 +92,7 @@ __all__ = [
     "FranchiseLeague",
     "FranchiseList",
     "FranchiseLogo",
+    "FranchisePickBoard",
     "FranchiseRebrand",
     "FranchiseStandings",
     "FranchiseTeam",
@@ -177,6 +178,12 @@ __all__ = [
     "PendingSeries",
     "PendingSeriesFeeder",
     "PermFASignupDetails",
+    "PickBoardFranchise",
+    "PickBoardPick",
+    "PickBoardRound",
+    "PickBoardSeason",
+    "PickBoardTier",
+    "PickStatusEnum",
     "PickTransactionUpdates",
     "PlatformEnum",
     "PlayableMatchTypeEnum",
@@ -352,6 +359,7 @@ from rscapi.models.franchise_gm import FranchiseGM as FranchiseGM
 from rscapi.models.franchise_league import FranchiseLeague as FranchiseLeague
 from rscapi.models.franchise_list import FranchiseList as FranchiseList
 from rscapi.models.franchise_logo import FranchiseLogo as FranchiseLogo
+from rscapi.models.franchise_pick_board import FranchisePickBoard as FranchisePickBoard
 from rscapi.models.franchise_rebrand import FranchiseRebrand as FranchiseRebrand
 from rscapi.models.franchise_standings import FranchiseStandings as FranchiseStandings
 from rscapi.models.franchise_team import FranchiseTeam as FranchiseTeam
@@ -437,6 +445,12 @@ from rscapi.models.patched_tracker_status import PatchedTrackerStatus as Patched
 from rscapi.models.pending_series import PendingSeries as PendingSeries
 from rscapi.models.pending_series_feeder import PendingSeriesFeeder as PendingSeriesFeeder
 from rscapi.models.perm_fa_signup_details import PermFASignupDetails as PermFASignupDetails
+from rscapi.models.pick_board_franchise import PickBoardFranchise as PickBoardFranchise
+from rscapi.models.pick_board_pick import PickBoardPick as PickBoardPick
+from rscapi.models.pick_board_round import PickBoardRound as PickBoardRound
+from rscapi.models.pick_board_season import PickBoardSeason as PickBoardSeason
+from rscapi.models.pick_board_tier import PickBoardTier as PickBoardTier
+from rscapi.models.pick_status_enum import PickStatusEnum as PickStatusEnum
 from rscapi.models.pick_transaction_updates import PickTransactionUpdates as PickTransactionUpdates
 from rscapi.models.platform_enum import PlatformEnum as PlatformEnum
 from rscapi.models.playable_match_type_enum import PlayableMatchTypeEnum as PlayableMatchTypeEnum

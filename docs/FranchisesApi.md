@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**franchises_list**](FranchisesApi.md#franchises_list) | **GET** /franchises/ | 
 [**franchises_logo_retrieve**](FranchisesApi.md#franchises_logo_retrieve) | **GET** /franchises/{id}/logo/ | 
 [**franchises_partial_update**](FranchisesApi.md#franchises_partial_update) | **PATCH** /franchises/{id}/ | 
+[**franchises_pick_board_retrieve**](FranchisesApi.md#franchises_pick_board_retrieve) | **GET** /franchises/{id}/pick-board/ | 
 [**franchises_rebrand_update**](FranchisesApi.md#franchises_rebrand_update) | **PUT** /franchises/{id}/rebrand/ | 
 [**franchises_remove_agm_update**](FranchisesApi.md#franchises_remove_agm_update) | **PUT** /franchises/{id}/remove_agm/ | 
 [**franchises_retrieve**](FranchisesApi.md#franchises_retrieve) | **GET** /franchises/{id}/ | 
@@ -428,6 +429,92 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **202** |  |  -  |
 **400** |  |  -  |
+**4XX** | Client error |  -  |
+**5XX** | Server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **franchises_pick_board_retrieve**
+> FranchisePickBoard franchises_pick_board_retrieve(id, season=season, season_number=season_number)
+
+Every draft pick the franchise holds for a season, as a board: a column per tier, a row per round. Each pick is `own`, `acquired` (origin names the franchise it started with), or `traded_away` (one the franchise started with, now held by another).
+
+Tiers appear where the franchise holds or originated a pick; every round of a tier is listed, empty or not. Legacy picks with no recorded origin cannot be shown as traded away.
+
+### Example
+
+* Api Key Authentication (Api-Key):
+
+```python
+import rscapi
+from rscapi.models.franchise_pick_board import FranchisePickBoard
+from rscapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = rscapi.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: Api-Key
+configuration.api_key['Api-Key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Api-Key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with rscapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = rscapi.FranchisesApi(api_client)
+    id = 56 # int | A unique integer value identifying this franchise.
+    season = 56 # int | Season ID, within the league. (Default: the league's current season) (optional)
+    season_number = 56 # int | Season number, within the league. Ignored when `season` is given. (optional)
+
+    try:
+        api_response = await api_instance.franchises_pick_board_retrieve(id, season=season, season_number=season_number)
+        print("The response of FranchisesApi->franchises_pick_board_retrieve:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling FranchisesApi->franchises_pick_board_retrieve: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| A unique integer value identifying this franchise. | 
+ **season** | **int**| Season ID, within the league. (Default: the league&#39;s current season) | [optional] 
+ **season_number** | **int**| Season number, within the league. Ignored when &#x60;season&#x60; is given. | [optional] 
+
+### Return type
+
+[**FranchisePickBoard**](FranchisePickBoard.md)
+
+### Authorization
+
+[Api-Key](../README.md#Api-Key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+**400** |  |  -  |
+**404** |  |  -  |
 **4XX** | Client error |  -  |
 **5XX** | Server error |  -  |
 
