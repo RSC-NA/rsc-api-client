@@ -92,6 +92,8 @@ openapi-generator-cli --openapitools "$ROOT/openapitools.json" generate \
 mkdir -p "$(dirname "$SNAPSHOT")"
 cp "$SPEC_SRC" "$SNAPSHOT"
 
+"$ROOT/scripts/prune-stale.sh"
+
 # Relax the generator's aiohttp floor.
 #
 # The python generator hardcodes whatever aiohttp was current when its template

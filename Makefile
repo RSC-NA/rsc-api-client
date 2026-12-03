@@ -29,17 +29,11 @@ update-major: ## Regenerate with a major bump (/api/v1 superseded).
 
 # The 240 generated tests are stubs with commented-out bodies -- none of them
 # assert anything, so this is really an import smoke check over every generated
-# module. That is still worth running: it is what surfaced the broken models
-# excluded below.
+# module. That is still worth running: it is what surfaced the stale orphan
+# models that scripts/prune-stale.sh now deletes on every regeneration.
 #
 # pytest lives in [tool.poetry.group.dev.dependencies], which uv doesn't read,
 # and pyproject.toml is regenerated on every run so we can't move it there.
 # Layer the dev tools on with --with instead of editing generated config.
-#
-# Excluded: three orphan models the generator emits broken and that nothing
-# exports (see BROKEN_MODELS below). Drop the --ignore flags to re-check them.
-BROKEN_MODELS = null_enum stats_dict_field team_game_list_results_field
-
 test: ## Run the import smoke check over the generated modules.
-	uv run --with pytest --with pytest-cov pytest --cov=rscapi \
-		$(foreach m,$(BROKEN_MODELS),--ignore=test/test_$(m).py)
+	uv run --with pytest --with pytest-cov pytest --cov=rscapi
