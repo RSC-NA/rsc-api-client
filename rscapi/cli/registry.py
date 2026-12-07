@@ -63,7 +63,8 @@ class Operation:
 
 
 _VERBS = {"list": "list", "retrieve": "get"}
-_GET_SUFFIXES = tuple(f"_{suffix}" for suffix in _VERBS)
+# drf-spectacular numbers a clashing operationId (`x_retrieve_2`) and the generator names it `x_retrieve2`.
+_GET_NAME = re.compile(r"(?:(.*)_)?(list|retrieve)(\d*)")
 _BASE_KINDS = {
     bool: ParamKind.BOOL,
     int: ParamKind.INT,
@@ -80,7 +81,7 @@ def build_registry() -> Tuple[Operation, ...]:
         for _, cls in inspect.getmembers(rscapi.api, inspect.isclass)
         if cls.__name__.endswith("Api")
         for name, _ in inspect.getmembers(cls, inspect.iscoroutinefunction)
-        if not name.startswith("_") and name.endswith(_GET_SUFFIXES)
+        if not name.startswith("_") and _GET_NAME.fullmatch(name)
     ]
     ops.sort(key=lambda o: (o.group, o.command))
     seen: Dict[Tuple[str, str], str] = {}
@@ -95,8 +96,10 @@ def build_registry() -> Tuple[Operation, ...]:
 def _operation(cls: type, op_id: str) -> Operation:
     group = re.sub(r"(?<!^)(?=[A-Z])", "-", cls.__name__[: -len("Api")]).lower()
     prefix = group.replace("-", "_") + "_"
-    stem, _, suffix = (op_id[len(prefix):] if op_id.startswith(prefix) else op_id).rpartition("_")
-    command = f"{stem.replace('_', '-')}-{_VERBS[suffix]}" if stem else _VERBS[suffix]
+    match = _GET_NAME.fullmatch(op_id[len(prefix):] if op_id.startswith(prefix) else op_id)
+    assert match is not None
+    stem, verb, number = match.groups()
+    command = "-".join(word for word in (stem and stem.replace("_", "-"), _VERBS[verb], number) if word)
 
     fn = getattr(cls, op_id)
     hints = typing.get_type_hints(fn, include_extras=True)

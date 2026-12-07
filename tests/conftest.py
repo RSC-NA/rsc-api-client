@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from types import SimpleNamespace
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SPEC = json.loads((ROOT / "openapi" / "openapi.json").read_text(encoding="utf-8"))
 SERVER = SPEC["servers"][0]["url"]
 SPEC_GET_OPS = {
-    item["get"]["operationId"]: (path, item["get"])
+    re.sub(r"_(\d+)$", r"\1", item["get"]["operationId"]): (path, item["get"])
     for path, item in SPEC["paths"].items()
     if "get" in item
 }

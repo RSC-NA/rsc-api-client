@@ -24,10 +24,11 @@ def flag(name: str) -> str:
 
 
 def command_for(op_id: str, tag: str) -> List[str]:
-    stem = op_id[len(tag.replace("-", "_")) + 1:]
-    stem, _, suffix = stem.rpartition("_")
-    verb = {"list": "list", "retrieve": "get"}[suffix]
-    return [tag, f"{stem.replace('_', '-')}-{verb}" if stem else verb]
+    match = re.fullmatch(r"(?:(.*)_)?(list|retrieve)(\d*)", op_id[len(tag.replace("-", "_")) + 1:])
+    assert match, f"{op_id} is not a list/retrieve operation"
+    stem, verb, number = match.groups()
+    words = [stem.replace("_", "-") if stem else "", {"list": "list", "retrieve": "get"}[verb], number]
+    return [tag, "-".join(w for w in words if w)]
 
 
 def sample(schema: Dict[str, Any]) -> Tuple[str, List[str]]:
