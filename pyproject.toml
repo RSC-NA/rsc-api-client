@@ -96,3 +96,6 @@ warn_return_any = true
 
 [tool.uv]
 environments = ["python_full_version >= '3.10'"]
+
+[project.scripts]
+rsc = "rscapi.cli:main"

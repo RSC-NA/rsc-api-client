@@ -135,6 +135,16 @@ grep -q '^\[tool\.uv\]' "$ROOT/pyproject.toml" || cat >> "$ROOT/pyproject.toml" 
 environments = ["python_full_version >= '3.10'"]
 EOF
 
+# Install the `rsc` command with the package. The generator's pyproject template
+# has no [project.scripts], so re-add it on every run.
+grep -q '^\[project\.scripts\]' "$ROOT/pyproject.toml" || cat >> "$ROOT/pyproject.toml" <<'EOF'
+
+[project.scripts]
+rsc = "rscapi.cli:main"
+EOF
+grep -qx 'rsc = "rscapi.cli:main"' "$ROOT/pyproject.toml" \
+  || { echo "ERROR: rsc console script missing from pyproject.toml" >&2; exit 1; }
+
 # Fail loudly if packageVersion did not reach the generated code -- this is the
 # one thing the whole script exists to guarantee.
 grep -q "__version__ = \"$NEW\"" "$ROOT/rscapi/__init__.py" \
