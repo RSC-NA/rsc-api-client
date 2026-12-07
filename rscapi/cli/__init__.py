@@ -107,8 +107,8 @@ def _flag(name: str) -> str:
 def _build_parser(ops: Sequence[Operation]) -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(prog="rsc", description="Query the RSC API's GET endpoints.")
     groups = root.add_subparsers(dest="_group", metavar="GROUP", required=True)
-    for group, group_ops in itertools.groupby(ops, key=lambda op: op.group):
-        group_ops = list(group_ops)
+    for group, grouped in itertools.groupby(ops, key=lambda op: op.group):
+        group_ops = list(grouped)
         commands = groups.add_parser(
             group, help=", ".join(op.command for op in group_ops)
         ).add_subparsers(dest="_command", metavar="COMMAND", required=True)
@@ -227,7 +227,7 @@ def _render(reply: _Reply, ns: argparse.Namespace, key_var: str) -> int:
         print(f"rsc: HTTP {reply.status} {reply.reason}", file=sys.stderr)
         print(reply.body.decode("utf-8", "replace"), file=sys.stderr)
         if reply.status in (401, 403):
-            print(f"hint: set ${key_var} to an RSC API key", file=sys.stderr)
+            print(f"hint: ${key_var} is unset or not a valid key for this host", file=sys.stderr)
         return 1
     if ns.output == "csv" or "json" not in reply.content_type:
         sys.stdout.flush()

@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
-from typing import Collection, List, Tuple
+from typing import Any, Collection, Dict, List, Tuple
 from urllib.parse import parse_qsl, urlsplit
 
 import aiohttp
@@ -30,7 +30,7 @@ def command_for(op_id: str, tag: str) -> List[str]:
     return [tag, f"{stem.replace('_', '-')}-{verb}" if stem else verb]
 
 
-def sample(schema: dict) -> Tuple[str, List[str]]:
+def sample(schema: Dict[str, Any]) -> Tuple[str, List[str]]:
     """(argv text, values the server should receive) for one parameter schema."""
     if schema.get("type") == "array":
         values = [sample(schema["items"])[0], sample(schema["items"])[0] + "0"]
@@ -42,7 +42,7 @@ def sample(schema: dict) -> Tuple[str, List[str]]:
             "integer": "1",
             "number": "1.5",
             "boolean": "true",
-        }.get(schema.get("type"), "2024-01-02T03:04:05" if schema.get("format") == "date-time" else "abc")
+        }.get(str(schema.get("type")), "2024-01-02T03:04:05" if schema.get("format") == "date-time" else "abc")
     return value, [value]
 
 
@@ -61,7 +61,7 @@ def run(capsys, *argv: str) -> Tuple[int, str, str]:
     return code, out, err
 
 
-def envelope_pages(rows: list):
+def envelope_pages(rows: List[Any]):
     def respond(url: str):
         query = dict(parse_qsl(urlsplit(url).query))
         offset, limit = int(query.get("offset", 0)), int(query.get("limit", 100))
