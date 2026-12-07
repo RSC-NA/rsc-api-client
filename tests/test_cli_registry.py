@@ -2,7 +2,10 @@ from __future__ import annotations
 
 import subprocess
 import sys
+import types
 
+import rscapi.cli.registry
+from rscapi.cli import main
 from rscapi.cli.registry import ParamKind, build_registry
 
 from .conftest import ROOT, SPEC_GET_OPS
@@ -32,3 +35,9 @@ def test_committed_op_docs_match_the_spec_snapshot(tmp_path):
     )
     committed = (ROOT / "rscapi" / "cli" / "op_docs.py").read_text(encoding="utf-8")
     assert out.read_text(encoding="utf-8") == committed, "rscapi/cli/op_docs.py is stale; rerun scripts/gen_cli_docs.py"
+
+
+def test_an_empty_client_is_an_error_not_an_empty_command_list(monkeypatch, capsys):
+    monkeypatch.setattr(rscapi.cli.registry.rscapi, "api", types.ModuleType("rscapi.api"))
+    assert main(["--help"]) == 1, "rsc should fail when the generated client has no GET operations"
+    assert "no GET operations found" in capsys.readouterr().err
