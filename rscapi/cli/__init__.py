@@ -150,7 +150,9 @@ def _add_param(params: argparse._ArgumentGroup, param: Param) -> None:
     if param.name == "id" and param.required:
         params.add_argument("id", type=_converter(param), metavar="ID", help=help_)
         return
-    flags = list(dict.fromkeys((_flag(param.name), "--" + param.name)))
+    flags = [_flag(param.name)]
+    if flags[0] != "--" + param.name:
+        flags.append("--" + param.name)
     params.add_argument(*flags, dest=param.name, type=_converter(param), required=param.required,
                         action="append" if param.many else "store", metavar=param.kind.name, help=help_)
 

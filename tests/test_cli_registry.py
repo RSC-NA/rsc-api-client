@@ -32,4 +32,3 @@ def test_committed_op_docs_match_the_spec_snapshot(tmp_path):
     )
     committed = (ROOT / "rscapi" / "cli" / "op_docs.py").read_text(encoding="utf-8")
     assert out.read_text(encoding="utf-8") == committed, "rscapi/cli/op_docs.py is stale; rerun scripts/gen_cli_docs.py"
-
