@@ -185,6 +185,7 @@ def test_csv_is_requested_from_the_server_and_passed_through(transport, capsysbi
     assert code == 0
     assert capsysbinary.readouterr().out == body
     assert query_pairs(transport.requests[0].url) == [("format", "csv"), ("limit", "1")]
+    assert transport.requests[0].headers["Accept"] == "text/csv", "DRF answers 406 to format=csv with Accept: json"
 
 
 def test_csv_on_a_command_without_server_csv_is_a_usage_error(transport, capsys):

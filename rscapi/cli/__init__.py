@@ -167,15 +167,16 @@ def _usage_problem(op: Operation, ns: argparse.Namespace) -> Optional[str]:
     return None
 
 
-def _api_args(op: Operation, ns: argparse.Namespace) -> Dict[str, Any]:
-    args = {}
+def _call_kwargs(op: Operation, ns: argparse.Namespace) -> Dict[str, Any]:
+    kwargs: Dict[str, Any] = {"_request_timeout": ns.timeout}
     for param in op.params:
         value = getattr(ns, param.name, None)
         if value is not None:
-            args[param.name] = [v for chunk in value for v in chunk] if param.many else value
+            kwargs[param.name] = [v for chunk in value for v in chunk] if param.many else value
     if ns.output == "csv":
-        args[FORMAT] = "csv"
-    return args
+        # The generated client sends Accept: application/json, which DRF rejects with 406 next to format=csv.
+        kwargs.update({FORMAT: "csv", "_headers": {"Accept": "text/csv"}})
+    return kwargs
 
 
 def _configuration(ns: argparse.Namespace) -> tuple[Configuration, str]:
@@ -189,13 +190,13 @@ def _configuration(ns: argparse.Namespace) -> tuple[Configuration, str]:
     return config, target.key_var
 
 
-async def _execute(op: Operation, args: Dict[str, Any], ns: argparse.Namespace,
+async def _execute(op: Operation, kwargs: Dict[str, Any], ns: argparse.Namespace,
                    config: Configuration) -> _Reply:
     async with ApiClient(config) as client:
         call = getattr(op.api_cls(client), op.op_id + "_without_preload_content")
 
-        async def get(kwargs: Dict[str, Any]) -> _Reply:
-            response = await call(**kwargs, _request_timeout=ns.timeout)
+        async def get(page_kwargs: Dict[str, Any]) -> _Reply:
+            response = await call(**page_kwargs)
             body = await response.read()
             if ns.verbose:
                 print(f"GET {response.url} -> {response.status}", file=sys.stderr)
@@ -203,11 +204,11 @@ async def _execute(op: Operation, args: Dict[str, Any], ns: argparse.Namespace,
                           response.headers.get("Content-Type", ""), body)
 
         if not ns.all:
-            return await get(args)
+            return await get(kwargs)
         rows: List[Any] = []
-        offset = args.get(OFFSET, 0)
+        offset = kwargs.get(OFFSET, 0)
         while True:
-            reply = await get({**args, OFFSET: offset})
+            reply = await get({**kwargs, OFFSET: offset})
             if reply.status >= 400:
                 return reply
             page = json.loads(reply.body)
@@ -286,7 +287,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return _usage_error(ns._parser, problem)
     config, key_var = _configuration(ns)
     try:
-        reply = asyncio.run(_execute(op, _api_args(op, ns), ns, config))
+        reply = asyncio.run(_execute(op, _call_kwargs(op, ns), ns, config))
     except pydantic.ValidationError as exc:
         return _usage_error(ns._parser, "; ".join(
             f"{_flag(str(err['loc'][0]))}: {err['msg']}" for err in exc.errors()))
