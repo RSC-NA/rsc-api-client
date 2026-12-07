@@ -11,7 +11,7 @@ import re
 import types
 import typing
 from dataclasses import dataclass
-from typing import Any, Tuple
+from typing import Any, Dict, Tuple
 
 import rscapi.api
 
@@ -83,7 +83,7 @@ def build_registry() -> Tuple[Operation, ...]:
         if not name.startswith("_") and name.endswith(_GET_SUFFIXES)
     ]
     ops.sort(key=lambda o: (o.group, o.command))
-    seen = {}
+    seen: Dict[Tuple[str, str], str] = {}
     for op in ops:
         key = (op.group, op.command)
         if key in seen:
