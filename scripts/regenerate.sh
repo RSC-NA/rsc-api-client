@@ -92,6 +92,10 @@ openapi-generator-cli --openapitools "$ROOT/openapitools.json" generate \
 mkdir -p "$(dirname "$SNAPSHOT")"
 cp "$SPEC_SRC" "$SNAPSHOT"
 
+# The generated docstrings carry only the operationId, so the `rsc` command help
+# comes from the spec's descriptions. Refresh it from the snapshot just copied.
+python3 "$ROOT/scripts/gen_cli_docs.py" "$SNAPSHOT" "$ROOT/rscapi/cli/op_docs.py"
+
 "$ROOT/scripts/prune-stale.sh"
 
 # Relax the generator's aiohttp floor.
