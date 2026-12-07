@@ -21,7 +21,7 @@ import pydantic
 from rscapi.api_client import ApiClient
 from rscapi.configuration import Configuration
 
-from .registry import FORMAT, OFFSET, Operation, Param, ParamKind, build_registry
+from .registry import FORMAT, OFFSET, Operation, Param, ParamKind, RegistryError, build_registry
 
 __all__ = ["main"]
 
@@ -278,7 +278,11 @@ def _usage_error(leaf: argparse.ArgumentParser, message: str) -> int:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    parser = _build_parser(build_registry())
+    try:
+        parser = _build_parser(build_registry())
+    except RegistryError as exc:
+        print(f"rsc: {exc}", file=sys.stderr)
+        return 1
     try:
         ns = parser.parse_args(argv)
     except SystemExit as exit_:

@@ -83,6 +83,10 @@ def build_registry() -> Tuple[Operation, ...]:
         for name, _ in inspect.getmembers(cls, inspect.iscoroutinefunction)
         if not name.startswith("_") and _GET_NAME.fullmatch(name)
     ]
+    if not ops:
+        where = getattr(rscapi, "__file__", None) or f"a namespace package at {list(rscapi.__path__)}"
+        raise RegistryError(f"no GET operations found; rscapi was imported from {where}. "
+                            "A leftover rscapi directory on sys.path can shadow the installed package.")
     ops.sort(key=lambda o: (o.group, o.command))
     seen: Dict[Tuple[str, str], str] = {}
     for op in ops:
